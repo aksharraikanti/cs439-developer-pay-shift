@@ -1,0 +1,423 @@
+year,response_id,country,region,role,experience_band,work_arrangement,annual_compensation_2025_usd,ai_adoption
+2023,fixture-001,Canada,North America,Back-end,3–5,Remote,74700,Using
+2023,fixture-002,United States,North America,Full-stack,3–5,Remote,110800,Planning
+2023,fixture-003,United States,North America,Full-stack,3–5,Remote,146900,No plans
+2023,fixture-004,United States,North America,Back-end,6–10,Remote,80400,Using
+2023,fixture-005,United States,North America,Full-stack,6–10,Remote,116500,Planning
+2023,fixture-006,Canada,North America,Full-stack,6–10,Remote,152600,No plans
+2023,fixture-007,United States,North America,Back-end,11–15,Remote,86100,Using
+2023,fixture-008,United States,North America,Full-stack,11–15,Remote,122200,Planning
+2023,fixture-009,United States,North America,Full-stack,11–15,Remote,158300,No plans
+2023,fixture-010,United States,North America,Back-end,3–5,Remote,91800,Using
+2023,fixture-011,Canada,North America,Full-stack,3–5,Remote,127900,Planning
+2023,fixture-012,United States,North America,Full-stack,3–5,Remote,164000,No plans
+2023,fixture-013,United States,North America,Back-end,6–10,Remote,97500,Using
+2023,fixture-014,United States,North America,Full-stack,6–10,Remote,133600,Planning
+2023,fixture-015,United States,North America,Full-stack,6–10,Remote,169700,No plans
+2023,fixture-016,Canada,North America,Back-end,11–15,Remote,103200,Using
+2023,fixture-017,United States,North America,Full-stack,11–15,Remote,139300,Planning
+2023,fixture-018,United States,North America,Full-stack,11–15,Remote,175400,No plans
+2023,fixture-019,United States,North America,Back-end,3–5,Remote,108900,Using
+2023,fixture-020,United States,North America,Full-stack,3–5,Remote,145000,Planning
+2023,fixture-021,Canada,North America,Full-stack,3–5,Remote,78500,No plans
+2023,fixture-022,United States,North America,Back-end,6–10,Remote,114600,Using
+2023,fixture-023,United States,North America,Full-stack,6–10,Remote,150700,Planning
+2023,fixture-024,United States,North America,Full-stack,6–10,Remote,84200,No plans
+2023,fixture-025,United States,North America,Back-end,11–15,Remote,120300,Using
+2023,fixture-026,Canada,North America,Full-stack,11–15,Remote,156400,Planning
+2023,fixture-027,United States,North America,Full-stack,11–15,Remote,89900,No plans
+2023,fixture-028,United States,North America,Back-end,3–5,Remote,126000,Using
+2023,fixture-029,United States,North America,Full-stack,3–5,Remote,162100,Planning
+2023,fixture-030,United States,North America,Full-stack,3–5,Remote,95600,No plans
+2023,fixture-031,Canada,North America,Back-end,6–10,Remote,131700,Using
+2023,fixture-032,United States,North America,Full-stack,6–10,Remote,167800,Planning
+2023,fixture-033,United States,North America,Full-stack,6–10,Remote,101300,No plans
+2023,fixture-034,United States,North America,Back-end,11–15,Remote,137400,Using
+2023,fixture-035,United States,North America,Full-stack,11–15,Remote,173500,Planning
+2023,fixture-036,Canada,North America,Full-stack,11–15,Remote,107000,No plans
+2023,fixture-037,United States,North America,Back-end,3–5,Remote,143100,Using
+2023,fixture-038,United States,North America,Full-stack,3–5,Remote,76600,Planning
+2023,fixture-039,United States,North America,Full-stack,3–5,Remote,112700,No plans
+2023,fixture-040,United States,North America,Back-end,6–10,Remote,148800,Using
+2023,fixture-041,Canada,North America,Full-stack,6–10,Remote,82300,Planning
+2023,fixture-042,United States,North America,Full-stack,6–10,Remote,118400,No plans
+2023,fixture-043,United States,North America,Back-end,11–15,Remote,154500,Using
+2023,fixture-044,United States,North America,Full-stack,11–15,Remote,88000,Planning
+2023,fixture-045,United States,North America,Full-stack,11–15,Remote,124100,No plans
+2023,fixture-046,Canada,North America,Back-end,3–5,Remote,160200,Using
+2023,fixture-047,United States,North America,Full-stack,3–5,Remote,93700,Planning
+2023,fixture-048,United States,North America,Full-stack,3–5,Remote,129800,No plans
+2023,fixture-049,United States,North America,Back-end,6–10,Remote,165900,Using
+2023,fixture-050,United States,North America,Full-stack,6–10,Remote,99400,Planning
+2023,fixture-051,Canada,North America,Full-stack,6–10,Remote,135500,No plans
+2023,fixture-052,United States,North America,Back-end,11–15,Remote,171600,Using
+2023,fixture-053,United States,North America,Full-stack,11–15,Remote,105100,Planning
+2023,fixture-054,United States,North America,Full-stack,11–15,Remote,141200,No plans
+2023,fixture-055,Canada,North America,Back-end,3–5,Hybrid/Flexible,53600,Using
+2023,fixture-056,United States,North America,Full-stack,3–5,Hybrid/Flexible,89700,Planning
+2023,fixture-057,United States,North America,Full-stack,3–5,Hybrid/Flexible,125800,No plans
+2023,fixture-058,United States,North America,Back-end,6–10,Hybrid/Flexible,63100,Using
+2023,fixture-059,United States,North America,Full-stack,6–10,Hybrid/Flexible,99200,Planning
+2023,fixture-060,Canada,North America,Full-stack,6–10,Hybrid/Flexible,135300,No plans
+2023,fixture-061,United States,North America,Back-end,11–15,Hybrid/Flexible,72600,Using
+2023,fixture-062,United States,North America,Full-stack,11–15,Hybrid/Flexible,108700,Planning
+2023,fixture-063,United States,North America,Full-stack,11–15,Hybrid/Flexible,144800,No plans
+2023,fixture-064,United States,North America,Back-end,3–5,Hybrid/Flexible,82100,Using
+2023,fixture-065,Canada,North America,Full-stack,3–5,Hybrid/Flexible,118200,Planning
+2023,fixture-066,United States,North America,Full-stack,3–5,Hybrid/Flexible,55500,No plans
+2023,fixture-067,United States,North America,Back-end,6–10,Hybrid/Flexible,91600,Using
+2023,fixture-068,United States,North America,Full-stack,6–10,Hybrid/Flexible,127700,Planning
+2023,fixture-069,United States,North America,Full-stack,6–10,Hybrid/Flexible,65000,No plans
+2023,fixture-070,Canada,North America,Back-end,11–15,Hybrid/Flexible,101100,Using
+2023,fixture-071,United States,North America,Full-stack,11–15,Hybrid/Flexible,137200,Planning
+2023,fixture-072,United States,North America,Full-stack,11–15,Hybrid/Flexible,74500,No plans
+2023,fixture-073,United States,North America,Back-end,3–5,Hybrid/Flexible,110600,Using
+2023,fixture-074,United States,North America,Full-stack,3–5,Hybrid/Flexible,146700,Planning
+2023,fixture-075,Canada,North America,Full-stack,3–5,Hybrid/Flexible,84000,No plans
+2023,fixture-076,United States,North America,Back-end,6–10,Hybrid/Flexible,120100,Using
+2023,fixture-077,United States,North America,Full-stack,6–10,Hybrid/Flexible,57400,Planning
+2023,fixture-078,United States,North America,Full-stack,6–10,Hybrid/Flexible,93500,No plans
+2023,fixture-079,United States,North America,Back-end,11–15,Hybrid/Flexible,129600,Using
+2023,fixture-080,Canada,North America,Full-stack,11–15,Hybrid/Flexible,66900,Planning
+2023,fixture-081,United States,North America,Full-stack,11–15,Hybrid/Flexible,103000,No plans
+2023,fixture-082,United States,North America,Back-end,3–5,Hybrid/Flexible,139100,Using
+2023,fixture-083,United States,North America,Full-stack,3–5,Hybrid/Flexible,76400,Planning
+2023,fixture-084,United States,North America,Full-stack,3–5,Hybrid/Flexible,112500,No plans
+2023,fixture-085,Canada,North America,Back-end,6–10,Hybrid/Flexible,148600,Using
+2023,fixture-086,United States,North America,Full-stack,6–10,Hybrid/Flexible,85900,Planning
+2023,fixture-087,United States,North America,Full-stack,6–10,Hybrid/Flexible,122000,No plans
+2023,fixture-088,United States,North America,Back-end,11–15,Hybrid/Flexible,59300,Using
+2023,fixture-089,United States,North America,Full-stack,11–15,Hybrid/Flexible,95400,Planning
+2023,fixture-090,Canada,North America,Full-stack,11–15,Hybrid/Flexible,131500,No plans
+2023,fixture-091,United States,North America,Back-end,3–5,Hybrid/Flexible,68800,Using
+2023,fixture-092,United States,North America,Full-stack,3–5,Hybrid/Flexible,104900,Planning
+2023,fixture-093,United States,North America,Full-stack,3–5,Hybrid/Flexible,141000,No plans
+2023,fixture-094,United States,North America,Back-end,6–10,Hybrid/Flexible,78300,Using
+2023,fixture-095,Canada,North America,Full-stack,6–10,Hybrid/Flexible,114400,Planning
+2023,fixture-096,United States,North America,Full-stack,6–10,Hybrid/Flexible,150500,No plans
+2023,fixture-097,United States,North America,Back-end,11–15,Hybrid/Flexible,87800,Using
+2023,fixture-098,United States,North America,Full-stack,11–15,Hybrid/Flexible,123900,Planning
+2023,fixture-099,United States,North America,Full-stack,11–15,Hybrid/Flexible,61200,No plans
+2023,fixture-100,Canada,North America,Back-end,3–5,Hybrid/Flexible,97300,Using
+2023,fixture-101,United States,North America,Full-stack,3–5,Hybrid/Flexible,133400,Planning
+2023,fixture-102,United States,North America,Full-stack,3–5,Hybrid/Flexible,70700,No plans
+2023,fixture-103,United States,North America,Back-end,6–10,Hybrid/Flexible,106800,Using
+2023,fixture-104,United States,North America,Full-stack,6–10,Hybrid/Flexible,142900,Planning
+2023,fixture-105,Canada,North America,Full-stack,6–10,Hybrid/Flexible,80200,No plans
+2023,fixture-106,United States,North America,Back-end,11–15,Hybrid/Flexible,116300,Using
+2023,fixture-107,Canada,North America,Back-end,3–5,In Person,44500,Using
+2023,fixture-108,United States,North America,Full-stack,3–5,In Person,80600,Planning
+2023,fixture-109,United States,North America,Full-stack,3–5,In Person,116700,No plans
+2023,fixture-110,United States,North America,Back-end,6–10,In Person,55900,Using
+2023,fixture-111,United States,North America,Full-stack,6–10,In Person,92000,Planning
+2023,fixture-112,Canada,North America,Full-stack,6–10,In Person,128100,No plans
+2023,fixture-113,United States,North America,Back-end,11–15,In Person,67300,Using
+2023,fixture-114,United States,North America,Full-stack,11–15,In Person,103400,Planning
+2023,fixture-115,United States,North America,Full-stack,11–15,In Person,139500,No plans
+2023,fixture-116,United States,North America,Back-end,3–5,In Person,78700,Using
+2023,fixture-117,Canada,North America,Full-stack,3–5,In Person,114800,Planning
+2023,fixture-118,United States,North America,Full-stack,3–5,In Person,54000,No plans
+2023,fixture-119,United States,North America,Back-end,6–10,In Person,90100,Using
+2023,fixture-120,United States,North America,Full-stack,6–10,In Person,126200,Planning
+2023,fixture-121,United States,North America,Full-stack,6–10,In Person,65400,No plans
+2023,fixture-122,Canada,North America,Back-end,11–15,In Person,101500,Using
+2023,fixture-123,United States,North America,Full-stack,11–15,In Person,137600,Planning
+2023,fixture-124,United States,North America,Full-stack,11–15,In Person,76800,No plans
+2023,fixture-125,United States,North America,Back-end,3–5,In Person,112900,Using
+2023,fixture-126,United States,North America,Full-stack,3–5,In Person,52100,Planning
+2023,fixture-127,Canada,North America,Full-stack,3–5,In Person,88200,No plans
+2023,fixture-128,United States,North America,Back-end,6–10,In Person,124300,Using
+2023,fixture-129,United States,North America,Full-stack,6–10,In Person,63500,Planning
+2023,fixture-130,United States,North America,Full-stack,6–10,In Person,99600,No plans
+2023,fixture-131,United States,North America,Back-end,11–15,In Person,135700,Using
+2023,fixture-132,Canada,North America,Full-stack,11–15,In Person,74900,Planning
+2023,fixture-133,United States,North America,Full-stack,11–15,In Person,111000,No plans
+2023,fixture-134,United States,North America,Back-end,3–5,In Person,50200,Using
+2023,fixture-135,United States,North America,Full-stack,3–5,In Person,86300,Planning
+2023,fixture-136,United States,North America,Full-stack,3–5,In Person,122400,No plans
+2023,fixture-137,Canada,North America,Back-end,6–10,In Person,61600,Using
+2023,fixture-138,United States,North America,Full-stack,6–10,In Person,97700,Planning
+2023,fixture-139,United States,North America,Full-stack,6–10,In Person,133800,No plans
+2023,fixture-140,United States,North America,Back-end,11–15,In Person,73000,Using
+2023,fixture-141,United States,North America,Full-stack,11–15,In Person,109100,Planning
+2023,fixture-142,Canada,North America,Full-stack,11–15,In Person,48300,No plans
+2023,fixture-143,United States,North America,Back-end,3–5,In Person,84400,Using
+2023,fixture-144,United States,North America,Full-stack,3–5,In Person,120500,Planning
+2023,fixture-145,United States,North America,Full-stack,3–5,In Person,59700,No plans
+2023,fixture-146,United States,North America,Back-end,6–10,In Person,95800,Using
+2023,fixture-147,Canada,North America,Full-stack,6–10,In Person,131900,Planning
+2023,fixture-148,United States,North America,Full-stack,6–10,In Person,71100,No plans
+2023,fixture-149,United States,North America,Back-end,11–15,In Person,107200,Using
+2023,fixture-150,United States,North America,Full-stack,11–15,In Person,46400,Planning
+2023,fixture-151,United States,North America,Full-stack,11–15,In Person,82500,No plans
+2023,fixture-152,Canada,North America,Back-end,3–5,In Person,118600,Using
+2023,fixture-153,United States,North America,Full-stack,3–5,In Person,57800,Planning
+2023,fixture-154,United States,North America,Full-stack,3–5,In Person,93900,No plans
+2023,fixture-155,United States,North America,Back-end,6–10,In Person,130000,Using
+2023,fixture-156,United States,North America,Full-stack,6–10,In Person,69200,Planning
+2023,fixture-157,Canada,North America,Full-stack,6–10,In Person,105300,No plans
+2024,fixture-001,Canada,North America,Back-end,3–5,Remote,85400,Using
+2024,fixture-002,United States,North America,Full-stack,3–5,Remote,121500,Planning
+2024,fixture-003,United States,North America,Full-stack,3–5,Remote,157600,No plans
+2024,fixture-004,United States,North America,Back-end,6–10,Remote,100600,Using
+2024,fixture-005,United States,North America,Full-stack,6–10,Remote,136700,Planning
+2024,fixture-006,Canada,North America,Full-stack,6–10,Remote,172800,No plans
+2024,fixture-007,United States,North America,Back-end,11–15,Remote,115800,Using
+2024,fixture-008,United States,North America,Full-stack,11–15,Remote,151900,Planning
+2024,fixture-009,United States,North America,Full-stack,11–15,Remote,94900,No plans
+2024,fixture-010,United States,North America,Back-end,3–5,Remote,131000,Using
+2024,fixture-011,Canada,North America,Full-stack,3–5,Remote,167100,Planning
+2024,fixture-012,United States,North America,Full-stack,3–5,Remote,110100,No plans
+2024,fixture-013,United States,North America,Back-end,6–10,Remote,146200,Using
+2024,fixture-014,United States,North America,Full-stack,6–10,Remote,89200,Planning
+2024,fixture-015,United States,North America,Full-stack,6–10,Remote,125300,No plans
+2024,fixture-016,Canada,North America,Back-end,11–15,Remote,161400,Using
+2024,fixture-017,United States,North America,Full-stack,11–15,Remote,104400,Planning
+2024,fixture-018,United States,North America,Full-stack,11–15,Remote,140500,No plans
+2024,fixture-019,United States,North America,Back-end,3–5,Remote,176600,Using
+2024,fixture-020,United States,North America,Full-stack,3–5,Remote,119600,Planning
+2024,fixture-021,Canada,North America,Full-stack,3–5,Remote,155700,No plans
+2024,fixture-022,United States,North America,Back-end,6–10,Remote,98700,Using
+2024,fixture-023,United States,North America,Full-stack,6–10,Remote,134800,Planning
+2024,fixture-024,United States,North America,Full-stack,6–10,Remote,170900,No plans
+2024,fixture-025,United States,North America,Back-end,11–15,Remote,113900,Using
+2024,fixture-026,Canada,North America,Full-stack,11–15,Remote,150000,Planning
+2024,fixture-027,United States,North America,Full-stack,11–15,Remote,93000,No plans
+2024,fixture-028,United States,North America,Back-end,3–5,Remote,129100,Using
+2024,fixture-029,United States,North America,Full-stack,3–5,Remote,165200,Planning
+2024,fixture-030,United States,North America,Full-stack,3–5,Remote,108200,No plans
+2024,fixture-031,Canada,North America,Back-end,6–10,Remote,144300,Using
+2024,fixture-032,United States,North America,Full-stack,6–10,Remote,87300,Planning
+2024,fixture-033,United States,North America,Full-stack,6–10,Remote,123400,No plans
+2024,fixture-034,United States,North America,Back-end,11–15,Remote,159500,Using
+2024,fixture-035,United States,North America,Full-stack,11–15,Remote,102500,Planning
+2024,fixture-036,Canada,North America,Full-stack,11–15,Remote,138600,No plans
+2024,fixture-037,United States,North America,Back-end,3–5,Remote,174700,Using
+2024,fixture-038,United States,North America,Full-stack,3–5,Remote,117700,Planning
+2024,fixture-039,United States,North America,Full-stack,3–5,Remote,153800,No plans
+2024,fixture-040,United States,North America,Back-end,6–10,Remote,96800,Using
+2024,fixture-041,Canada,North America,Full-stack,6–10,Remote,132900,Planning
+2024,fixture-042,United States,North America,Full-stack,6–10,Remote,169000,No plans
+2024,fixture-043,United States,North America,Back-end,11–15,Remote,112000,Using
+2024,fixture-044,United States,North America,Full-stack,11–15,Remote,148100,Planning
+2024,fixture-045,United States,North America,Full-stack,11–15,Remote,91100,No plans
+2024,fixture-046,Canada,North America,Back-end,3–5,Remote,127200,Using
+2024,fixture-047,United States,North America,Full-stack,3–5,Remote,163300,Planning
+2024,fixture-048,United States,North America,Full-stack,3–5,Remote,106300,No plans
+2024,fixture-049,United States,North America,Back-end,6–10,Remote,142400,Using
+2024,fixture-050,Canada,North America,Back-end,3–5,Hybrid/Flexible,58600,Using
+2024,fixture-051,United States,North America,Full-stack,3–5,Hybrid/Flexible,94700,Planning
+2024,fixture-052,United States,North America,Full-stack,3–5,Hybrid/Flexible,130800,No plans
+2024,fixture-053,United States,North America,Back-end,6–10,Hybrid/Flexible,68100,Using
+2024,fixture-054,United States,North America,Full-stack,6–10,Hybrid/Flexible,104200,Planning
+2024,fixture-055,Canada,North America,Full-stack,6–10,Hybrid/Flexible,140300,No plans
+2024,fixture-056,United States,North America,Back-end,11–15,Hybrid/Flexible,77600,Using
+2024,fixture-057,United States,North America,Full-stack,11–15,Hybrid/Flexible,113700,Planning
+2024,fixture-058,United States,North America,Full-stack,11–15,Hybrid/Flexible,149800,No plans
+2024,fixture-059,United States,North America,Back-end,3–5,Hybrid/Flexible,87100,Using
+2024,fixture-060,Canada,North America,Full-stack,3–5,Hybrid/Flexible,123200,Planning
+2024,fixture-061,United States,North America,Full-stack,3–5,Hybrid/Flexible,60500,No plans
+2024,fixture-062,United States,North America,Back-end,6–10,Hybrid/Flexible,96600,Using
+2024,fixture-063,United States,North America,Full-stack,6–10,Hybrid/Flexible,132700,Planning
+2024,fixture-064,United States,North America,Full-stack,6–10,Hybrid/Flexible,70000,No plans
+2024,fixture-065,Canada,North America,Back-end,11–15,Hybrid/Flexible,106100,Using
+2024,fixture-066,United States,North America,Full-stack,11–15,Hybrid/Flexible,142200,Planning
+2024,fixture-067,United States,North America,Full-stack,11–15,Hybrid/Flexible,79500,No plans
+2024,fixture-068,United States,North America,Back-end,3–5,Hybrid/Flexible,115600,Using
+2024,fixture-069,United States,North America,Full-stack,3–5,Hybrid/Flexible,151700,Planning
+2024,fixture-070,Canada,North America,Full-stack,3–5,Hybrid/Flexible,89000,No plans
+2024,fixture-071,United States,North America,Back-end,6–10,Hybrid/Flexible,125100,Using
+2024,fixture-072,United States,North America,Full-stack,6–10,Hybrid/Flexible,62400,Planning
+2024,fixture-073,United States,North America,Full-stack,6–10,Hybrid/Flexible,98500,No plans
+2024,fixture-074,United States,North America,Back-end,11–15,Hybrid/Flexible,134600,Using
+2024,fixture-075,Canada,North America,Full-stack,11–15,Hybrid/Flexible,71900,Planning
+2024,fixture-076,United States,North America,Full-stack,11–15,Hybrid/Flexible,108000,No plans
+2024,fixture-077,United States,North America,Back-end,3–5,Hybrid/Flexible,144100,Using
+2024,fixture-078,United States,North America,Full-stack,3–5,Hybrid/Flexible,81400,Planning
+2024,fixture-079,United States,North America,Full-stack,3–5,Hybrid/Flexible,117500,No plans
+2024,fixture-080,Canada,North America,Back-end,6–10,Hybrid/Flexible,153600,Using
+2024,fixture-081,United States,North America,Full-stack,6–10,Hybrid/Flexible,90900,Planning
+2024,fixture-082,United States,North America,Full-stack,6–10,Hybrid/Flexible,127000,No plans
+2024,fixture-083,United States,North America,Back-end,11–15,Hybrid/Flexible,64300,Using
+2024,fixture-084,United States,North America,Full-stack,11–15,Hybrid/Flexible,100400,Planning
+2024,fixture-085,Canada,North America,Full-stack,11–15,Hybrid/Flexible,136500,No plans
+2024,fixture-086,United States,North America,Back-end,3–5,Hybrid/Flexible,73800,Using
+2024,fixture-087,United States,North America,Full-stack,3–5,Hybrid/Flexible,109900,Planning
+2024,fixture-088,United States,North America,Full-stack,3–5,Hybrid/Flexible,146000,No plans
+2024,fixture-089,United States,North America,Back-end,6–10,Hybrid/Flexible,83300,Using
+2024,fixture-090,Canada,North America,Full-stack,6–10,Hybrid/Flexible,119400,Planning
+2024,fixture-091,United States,North America,Full-stack,6–10,Hybrid/Flexible,155500,No plans
+2024,fixture-092,United States,North America,Back-end,11–15,Hybrid/Flexible,92800,Using
+2024,fixture-093,United States,North America,Full-stack,11–15,Hybrid/Flexible,128900,Planning
+2024,fixture-094,United States,North America,Full-stack,11–15,Hybrid/Flexible,66200,No plans
+2024,fixture-095,Canada,North America,Back-end,3–5,Hybrid/Flexible,102300,Using
+2024,fixture-096,United States,North America,Full-stack,3–5,Hybrid/Flexible,138400,Planning
+2024,fixture-097,United States,North America,Full-stack,3–5,Hybrid/Flexible,75700,No plans
+2024,fixture-098,United States,North America,Back-end,6–10,Hybrid/Flexible,111800,Using
+2024,fixture-099,United States,North America,Full-stack,6–10,Hybrid/Flexible,147900,Planning
+2024,fixture-100,Canada,North America,Full-stack,6–10,Hybrid/Flexible,85200,No plans
+2024,fixture-101,United States,North America,Back-end,11–15,Hybrid/Flexible,121300,Using
+2025,fixture-001,Canada,North America,Back-end,3–5,Remote,79000,Using
+2025,fixture-002,United States,North America,Full-stack,3–5,Remote,115100,Planning
+2025,fixture-003,United States,North America,Full-stack,3–5,Remote,151200,No plans
+2025,fixture-004,United States,North America,Back-end,6–10,Remote,187300,Using
+2025,fixture-005,United States,North America,Full-stack,6–10,Remote,109400,Planning
+2025,fixture-006,Canada,North America,Full-stack,6–10,Remote,145500,No plans
+2025,fixture-007,United States,North America,Back-end,11–15,Remote,181600,Using
+2025,fixture-008,United States,North America,Full-stack,11–15,Remote,103700,Planning
+2025,fixture-009,United States,North America,Full-stack,11–15,Remote,139800,No plans
+2025,fixture-010,United States,North America,Back-end,3–5,Remote,175900,Using
+2025,fixture-011,Canada,North America,Full-stack,3–5,Remote,98000,Planning
+2025,fixture-012,United States,North America,Full-stack,3–5,Remote,134100,No plans
+2025,fixture-013,United States,North America,Back-end,6–10,Remote,170200,Using
+2025,fixture-014,United States,North America,Full-stack,6–10,Remote,92300,Planning
+2025,fixture-015,United States,North America,Full-stack,6–10,Remote,128400,No plans
+2025,fixture-016,Canada,North America,Back-end,11–15,Remote,164500,Using
+2025,fixture-017,United States,North America,Full-stack,11–15,Remote,86600,Planning
+2025,fixture-018,United States,North America,Full-stack,11–15,Remote,122700,No plans
+2025,fixture-019,United States,North America,Back-end,3–5,Remote,158800,Using
+2025,fixture-020,United States,North America,Full-stack,3–5,Remote,80900,Planning
+2025,fixture-021,Canada,North America,Full-stack,3–5,Remote,117000,No plans
+2025,fixture-022,United States,North America,Back-end,6–10,Remote,153100,Using
+2025,fixture-023,United States,North America,Full-stack,6–10,Remote,189200,Planning
+2025,fixture-024,United States,North America,Full-stack,6–10,Remote,111300,No plans
+2025,fixture-025,United States,North America,Back-end,11–15,Remote,147400,Using
+2025,fixture-026,Canada,North America,Full-stack,11–15,Remote,183500,Planning
+2025,fixture-027,United States,North America,Full-stack,11–15,Remote,105600,No plans
+2025,fixture-028,United States,North America,Back-end,3–5,Remote,141700,Using
+2025,fixture-029,United States,North America,Full-stack,3–5,Remote,177800,Planning
+2025,fixture-030,United States,North America,Full-stack,3–5,Remote,99900,No plans
+2025,fixture-031,Canada,North America,Back-end,6–10,Remote,136000,Using
+2025,fixture-032,United States,North America,Full-stack,6–10,Remote,172100,Planning
+2025,fixture-033,United States,North America,Full-stack,6–10,Remote,94200,No plans
+2025,fixture-034,United States,North America,Back-end,11–15,Remote,130300,Using
+2025,fixture-035,United States,North America,Full-stack,11–15,Remote,166400,Planning
+2025,fixture-036,Canada,North America,Full-stack,11–15,Remote,88500,No plans
+2025,fixture-037,United States,North America,Back-end,3–5,Remote,124600,Using
+2025,fixture-038,United States,North America,Full-stack,3–5,Remote,160700,Planning
+2025,fixture-039,United States,North America,Full-stack,3–5,Remote,82800,No plans
+2025,fixture-040,United States,North America,Back-end,6–10,Remote,118900,Using
+2025,fixture-041,Canada,North America,Full-stack,6–10,Remote,155000,Planning
+2025,fixture-042,United States,North America,Full-stack,6–10,Remote,191100,No plans
+2025,fixture-043,United States,North America,Back-end,11–15,Remote,113200,Using
+2025,fixture-044,United States,North America,Full-stack,11–15,Remote,149300,Planning
+2025,fixture-045,United States,North America,Full-stack,11–15,Remote,185400,No plans
+2025,fixture-046,Canada,North America,Back-end,3–5,Remote,107500,Using
+2025,fixture-047,United States,North America,Full-stack,3–5,Remote,143600,Planning
+2025,fixture-048,United States,North America,Full-stack,3–5,Remote,179700,No plans
+2025,fixture-049,United States,North America,Back-end,6–10,Remote,101800,Using
+2025,fixture-050,United States,North America,Full-stack,6–10,Remote,137900,Planning
+2025,fixture-051,Canada,North America,Full-stack,6–10,Remote,174000,No plans
+2025,fixture-052,United States,North America,Back-end,11–15,Remote,96100,Using
+2025,fixture-053,United States,North America,Full-stack,11–15,Remote,132200,Planning
+2025,fixture-054,United States,North America,Full-stack,11–15,Remote,168300,No plans
+2025,fixture-055,United States,North America,Back-end,3–5,Remote,90400,Using
+2025,fixture-056,Canada,North America,Full-stack,3–5,Remote,126500,Planning
+2025,fixture-057,United States,North America,Full-stack,3–5,Remote,162600,No plans
+2025,fixture-058,United States,North America,Back-end,6–10,Remote,84700,Using
+2025,fixture-059,United States,North America,Full-stack,6–10,Remote,120800,Planning
+2025,fixture-060,United States,North America,Full-stack,6–10,Remote,156900,No plans
+2025,fixture-061,Canada,North America,Back-end,3–5,Hybrid/Flexible,61700,Using
+2025,fixture-062,United States,North America,Full-stack,3–5,Hybrid/Flexible,97800,Planning
+2025,fixture-063,United States,North America,Full-stack,3–5,Hybrid/Flexible,133900,No plans
+2025,fixture-064,United States,North America,Back-end,6–10,Hybrid/Flexible,67400,Using
+2025,fixture-065,United States,North America,Full-stack,6–10,Hybrid/Flexible,103500,Planning
+2025,fixture-066,Canada,North America,Full-stack,6–10,Hybrid/Flexible,139600,No plans
+2025,fixture-067,United States,North America,Back-end,11–15,Hybrid/Flexible,73100,Using
+2025,fixture-068,United States,North America,Full-stack,11–15,Hybrid/Flexible,109200,Planning
+2025,fixture-069,United States,North America,Full-stack,11–15,Hybrid/Flexible,145300,No plans
+2025,fixture-070,United States,North America,Back-end,3–5,Hybrid/Flexible,78800,Using
+2025,fixture-071,Canada,North America,Full-stack,3–5,Hybrid/Flexible,114900,Planning
+2025,fixture-072,United States,North America,Full-stack,3–5,Hybrid/Flexible,151000,No plans
+2025,fixture-073,United States,North America,Back-end,6–10,Hybrid/Flexible,84500,Using
+2025,fixture-074,United States,North America,Full-stack,6–10,Hybrid/Flexible,120600,Planning
+2025,fixture-075,United States,North America,Full-stack,6–10,Hybrid/Flexible,156700,No plans
+2025,fixture-076,Canada,North America,Back-end,11–15,Hybrid/Flexible,90200,Using
+2025,fixture-077,United States,North America,Full-stack,11–15,Hybrid/Flexible,126300,Planning
+2025,fixture-078,United States,North America,Full-stack,11–15,Hybrid/Flexible,162400,No plans
+2025,fixture-079,United States,North America,Back-end,3–5,Hybrid/Flexible,95900,Using
+2025,fixture-080,United States,North America,Full-stack,3–5,Hybrid/Flexible,132000,Planning
+2025,fixture-081,Canada,North America,Full-stack,3–5,Hybrid/Flexible,65500,No plans
+2025,fixture-082,United States,North America,Back-end,6–10,Hybrid/Flexible,101600,Using
+2025,fixture-083,United States,North America,Full-stack,6–10,Hybrid/Flexible,137700,Planning
+2025,fixture-084,United States,North America,Full-stack,6–10,Hybrid/Flexible,71200,No plans
+2025,fixture-085,United States,North America,Back-end,11–15,Hybrid/Flexible,107300,Using
+2025,fixture-086,Canada,North America,Full-stack,11–15,Hybrid/Flexible,143400,Planning
+2025,fixture-087,United States,North America,Full-stack,11–15,Hybrid/Flexible,76900,No plans
+2025,fixture-088,United States,North America,Back-end,3–5,Hybrid/Flexible,113000,Using
+2025,fixture-089,United States,North America,Full-stack,3–5,Hybrid/Flexible,149100,Planning
+2025,fixture-090,United States,North America,Full-stack,3–5,Hybrid/Flexible,82600,No plans
+2025,fixture-091,Canada,North America,Back-end,6–10,Hybrid/Flexible,118700,Using
+2025,fixture-092,United States,North America,Full-stack,6–10,Hybrid/Flexible,154800,Planning
+2025,fixture-093,United States,North America,Full-stack,6–10,Hybrid/Flexible,88300,No plans
+2025,fixture-094,United States,North America,Back-end,11–15,Hybrid/Flexible,124400,Using
+2025,fixture-095,United States,North America,Full-stack,11–15,Hybrid/Flexible,160500,Planning
+2025,fixture-096,Canada,North America,Full-stack,11–15,Hybrid/Flexible,94000,No plans
+2025,fixture-097,United States,North America,Back-end,3–5,Hybrid/Flexible,130100,Using
+2025,fixture-098,United States,North America,Full-stack,3–5,Hybrid/Flexible,63600,Planning
+2025,fixture-099,United States,North America,Full-stack,3–5,Hybrid/Flexible,99700,No plans
+2025,fixture-100,United States,North America,Back-end,6–10,Hybrid/Flexible,135800,Using
+2025,fixture-101,Canada,North America,Full-stack,6–10,Hybrid/Flexible,69300,Planning
+2025,fixture-102,United States,North America,Full-stack,6–10,Hybrid/Flexible,105400,No plans
+2025,fixture-103,United States,North America,Back-end,11–15,Hybrid/Flexible,141500,Using
+2025,fixture-104,United States,North America,Full-stack,11–15,Hybrid/Flexible,75000,Planning
+2025,fixture-105,United States,North America,Full-stack,11–15,Hybrid/Flexible,111100,No plans
+2025,fixture-106,Canada,North America,Back-end,3–5,Hybrid/Flexible,147200,Using
+2025,fixture-107,United States,North America,Full-stack,3–5,Hybrid/Flexible,80700,Planning
+2025,fixture-108,United States,North America,Full-stack,3–5,Hybrid/Flexible,116800,No plans
+2025,fixture-109,United States,North America,Back-end,6–10,Hybrid/Flexible,152900,Using
+2025,fixture-110,United States,North America,Full-stack,6–10,Hybrid/Flexible,86400,Planning
+2025,fixture-111,Canada,North America,Full-stack,6–10,Hybrid/Flexible,122500,No plans
+2025,fixture-112,United States,North America,Back-end,11–15,Hybrid/Flexible,158600,Using
+2025,fixture-113,United States,North America,Full-stack,11–15,Hybrid/Flexible,92100,Planning
+2025,fixture-114,United States,North America,Full-stack,11–15,Hybrid/Flexible,128200,No plans
+2025,fixture-115,Canada,North America,Back-end,3–5,In Person,54500,Using
+2025,fixture-116,United States,North America,Full-stack,3–5,In Person,90600,Planning
+2025,fixture-117,United States,North America,Full-stack,3–5,In Person,126700,No plans
+2025,fixture-118,United States,North America,Back-end,6–10,In Person,67800,Using
+2025,fixture-119,United States,North America,Full-stack,6–10,In Person,103900,Planning
+2025,fixture-120,Canada,North America,Full-stack,6–10,In Person,140000,No plans
+2025,fixture-121,United States,North America,Back-end,11–15,In Person,81100,Using
+2025,fixture-122,United States,North America,Full-stack,11–15,In Person,117200,Planning
+2025,fixture-123,United States,North America,Full-stack,11–15,In Person,58300,No plans
+2025,fixture-124,United States,North America,Back-end,3–5,In Person,94400,Using
+2025,fixture-125,Canada,North America,Full-stack,3–5,In Person,130500,Planning
+2025,fixture-126,United States,North America,Full-stack,3–5,In Person,71600,No plans
+2025,fixture-127,United States,North America,Back-end,6–10,In Person,107700,Using
+2025,fixture-128,United States,North America,Full-stack,6–10,In Person,143800,Planning
+2025,fixture-129,United States,North America,Full-stack,6–10,In Person,84900,No plans
+2025,fixture-130,Canada,North America,Back-end,11–15,In Person,121000,Using
+2025,fixture-131,United States,North America,Full-stack,11–15,In Person,62100,Planning
+2025,fixture-132,United States,North America,Full-stack,11–15,In Person,98200,No plans
+2025,fixture-133,United States,North America,Back-end,3–5,In Person,134300,Using
+2025,fixture-134,United States,North America,Full-stack,3–5,In Person,75400,Planning
+2025,fixture-135,Canada,North America,Full-stack,3–5,In Person,111500,No plans
+2025,fixture-136,United States,North America,Back-end,6–10,In Person,147600,Using
+2025,fixture-137,United States,North America,Full-stack,6–10,In Person,88700,Planning
+2025,fixture-138,United States,North America,Full-stack,6–10,In Person,124800,No plans
+2025,fixture-139,United States,North America,Back-end,11–15,In Person,65900,Using
+2025,fixture-140,Canada,North America,Full-stack,11–15,In Person,102000,Planning
+2025,fixture-141,United States,North America,Full-stack,11–15,In Person,138100,No plans
+2025,fixture-142,United States,North America,Back-end,3–5,In Person,79200,Using
+2025,fixture-143,United States,North America,Full-stack,3–5,In Person,115300,Planning
+2025,fixture-144,United States,North America,Full-stack,3–5,In Person,56400,No plans
+2025,fixture-145,Canada,North America,Back-end,6–10,In Person,92500,Using
+2025,fixture-146,United States,North America,Full-stack,6–10,In Person,128600,Planning
+2025,fixture-147,United States,North America,Full-stack,6–10,In Person,69700,No plans
+2025,fixture-148,United States,North America,Back-end,11–15,In Person,105800,Using
+2025,fixture-149,United States,North America,Full-stack,11–15,In Person,141900,Planning
+2025,fixture-150,Canada,North America,Full-stack,11–15,In Person,83000,No plans
+2025,fixture-151,United States,North America,Back-end,3–5,In Person,119100,Using
+2025,fixture-152,United States,North America,Full-stack,3–5,In Person,60200,Planning
+2025,fixture-153,United States,North America,Full-stack,3–5,In Person,96300,No plans
+2025,fixture-154,United States,North America,Back-end,6–10,In Person,132400,Using
+2025,fixture-155,Canada,North America,Full-stack,6–10,In Person,73500,Planning
+2025,fixture-156,United States,North America,Full-stack,6–10,In Person,109600,No plans
+2025,fixture-157,United States,North America,Back-end,11–15,In Person,145700,Using
+2025,fixture-158,United States,North America,Full-stack,11–15,In Person,86800,Planning
+2025,fixture-159,United States,North America,Full-stack,11–15,In Person,122900,No plans
+2025,fixture-160,Canada,North America,Back-end,3–5,In Person,64000,Using
+2025,fixture-161,United States,North America,Full-stack,3–5,In Person,100100,Planning
+2025,fixture-162,United States,North America,Full-stack,3–5,In Person,136200,No plans
+2025,fixture-163,United States,North America,Back-end,6–10,In Person,77300,Using
+2025,fixture-164,United States,North America,Full-stack,6–10,In Person,113400,Planning
