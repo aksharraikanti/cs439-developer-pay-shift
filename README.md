@@ -46,6 +46,27 @@ Akshar owns the window layout and placement of controls. Veer owns shared filter
 - Put the team export at `data/cleaned/survey_2023_2025.csv`. Both directories are local and ignored by Git. Share the cleaned file through the team's agreed channel.
 - `data/fixtures/synthetic_survey.csv` contains invented responses and pay values for development. Its counts and distributions are for testing.
 
+### Shared cohort filtering
+
+`developer_pay_shift.filters` provides `FilterState` and `filter_cohort(rows, state)`.
+Defaults select all pilot years and all categories. Use a country **or** a region,
+and optional role and experience-band selections, with the exact export labels.
+The function returns a copy and retains responses missing chart-specific fields.
+Each renderer applies `state.min_sample_size` to its own valid-response counts.
+
+```python
+from developer_pay_shift.filters import FilterState, filter_cohort
+
+state = FilterState(year_range=(2024, 2025), country="United States", role="Full-stack")
+cohort = filter_cohort(rows, state)
+# App wiring will pass this cohort, state.year_range and state.min_sample_size
+# to window.set_cohort(...); the window handles the Cohort Details year slice.
+```
+
+This module is independent of the pending layout and chart PRs. Connecting the
+controls and testing cross-tab redraws are the next integration step. A reversed
+year range returns an empty cohort; `None` means no filter for a category.
+
 ### Provisional CSV and renderer contract
 
 Confirm these names and category values with the field owners before integrating the first cleaned export. One row represents one response. `year` plus `response_id` identifies it.
