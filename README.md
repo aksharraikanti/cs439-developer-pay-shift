@@ -16,7 +16,19 @@ python -m developer_pay_shift
 python -m unittest discover -s tests -v
 ```
 
-On the bootstrap branch, the run command loads the synthetic fixture and prints its size and years.
+The app opens on Trends. Switch to Cohort Details to try the box plots on the synthetic fixture. The year range, survey year, and minimum valid responses work in the preview. Country or region, role, and experience are placed above the tabs for Veer's shared filter wiring.
+
+To launch with the team's export after it arrives:
+
+```sh
+python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
+```
+
+The test suite uses Qt's offscreen backend by default. To run the GUI tests on the macOS desktop backend:
+
+```sh
+QT_QPA_PLATFORM=cocoa python -m unittest discover -s tests -p test_window.py -v
+```
 
 ## Team workflow
 
@@ -83,6 +95,30 @@ Confirm these names and category values with the field owners before integrating
 Keep missing or unmapped answers blank. Retain rows with valid answers for other charts when a pay, work-arrangement, experience, or AI answer is missing. Apply final compensation cleaning upstream and document the exclusions. Each renderer reports its own valid-response denominator. The proposed minimum is 50.
 
 Implement `render(ax, cohort, context)` in each chart module. The shell supplies one Matplotlib `Axes`, a pandas DataFrame of the shared cohort, and context with the inclusive `year_range`, optional `details_year`, `min_sample_size`, and `compensation_units`. Trends receives the cohort across the selected range. Cohort Details receives its slice for the selected year. Each renderer draws into the supplied axes, treats the frame as read-only, and can be called repeatedly.
+
+Register the function with `window.set_renderer("your_chart_module", render)`. Clear the supplied axes before each draw. `ChartContext` is defined in `developer_pay_shift/charts/__init__.py`. Veer's controller can populate and enable the three shared category controls, replace `connect_preview()` in the entry point, and call `window.set_cohort(filtered_rows, (start_year, end_year), minimum)` after applying its filters. Pass survey years available in the source when creating the window. Empty cohorts still retain a valid details year. Minimum sample size is applied by each chart after its own validity checks.
+
+## Compensation box plot checks
+
+The chart includes finite, positive pay values for the selected survey year and the three canonical work arrangements. The valid count beside each group uses the same values as its box. The box and median use the 25th, 50th, and 75th percentiles with linear interpolation at zero-based rank `(n - 1) × p`. Whiskers extend to the outermost observations within 1.5 IQR of the box. Individual observations beyond those whiskers appear as points. See the [Matplotlib box plot reference](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.boxplot.html) and [NumPy percentile reference](https://numpy.org/doc/2.2/reference/generated/numpy.percentile.html).
+
+### Rerun with the cleaned export
+
+1. Place Wankyu's cleaned export at `data/cleaned/survey_2023_2025.csv` and confirm the compensation field and units with Sourav. Compare the data dictionary with the provisional column names above. Use `--country`, `--full-stack-role`, `--back-end-role`, or `--experience` if the export uses different category labels.
+2. From the activated virtual environment, run:
+
+   ```sh
+   python -m scripts.check_cleaned_boxplots data/cleaned/survey_2023_2025.csv
+   ```
+
+   The check reads the CSV with Python's standard library and independently calculates valid counts and interpolated quartiles for U.S. full-stack developers and U.S. back-end developers with 6–10 years of experience in 2025. It compares these results with the chart's count labels, displayed boxes, and median lines at the default cutoff of 50. Save the printed results for the report. The earlier raw audit's full-stack counts of 765, 570, and 195 are before final cleaning.
+3. Once Veer's filters and a Trends chart are connected, launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
+
+### Verification at kickoff
+
+The bootstrap's install, run, and test commands passed in a fresh clone with Python 3.12 on macOS. The feature suite checks the synthetic counts, quartiles, whiskers, threshold boundaries, and rerenders. The GUI tests run offscreen and on macOS Cocoa. On the desktop, the normal app entry point opened both tabs at 1140 × 690. The year picker, cutoff changes, and repeated tab switches passed with the fixture.
+
+The renderer interface was exercised with test renderers on both tabs. Verification with two integrated charts awaits Veer's shared filter wiring and a Trends chart. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
 
 ### Role × experience heatmap
 
