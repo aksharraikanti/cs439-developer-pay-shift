@@ -62,3 +62,14 @@ Confirm these names and category values with the field owners before integrating
 Keep missing or unmapped answers blank. Retain rows with valid answers for other charts when a pay, work-arrangement, experience, or AI answer is missing. Apply final compensation cleaning upstream and document the exclusions. Each renderer reports its own valid-response denominator. The proposed minimum is 50.
 
 Implement `render(ax, cohort, context)` in each chart module. The shell supplies one Matplotlib `Axes`, a pandas DataFrame of the shared cohort, and context with the inclusive `year_range`, optional `details_year`, `min_sample_size`, and `compensation_units`. Trends receives the cohort across the selected range. Cohort Details receives its slice for the selected year. Each renderer draws into the supplied axes, treats the frame as read-only, and can be called repeatedly.
+
+### Role × experience heatmap
+
+`developer_pay_shift/charts/role_experience_heatmap.py` provides the initial renderer.
+It pools valid positive compensation responses over the selected year range and
+shows the median and valid-response count for each role × experience cell. Cells
+below `min_sample_size` are masked; missing or unrecognized experience bands are
+excluded. Role categories and the adjusted compensation field come from the
+shared export, without additional mapping or compensation cleaning in the chart.
+The renderer is not yet registered with the app or connected to shared controls.
+Run its checks with `python -m unittest discover -s tests -v`.
