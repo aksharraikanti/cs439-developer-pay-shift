@@ -118,13 +118,14 @@ The chart includes finite, positive pay values for the selected survey year and 
    ```
 
    The check reads the CSV with Python's standard library and independently calculates valid counts and interpolated quartiles for U.S. full-stack developers and U.S. back-end developers with 6–10 years of experience in 2025. It compares these results with the chart's count labels, displayed boxes, and median lines at the default cutoff of 50. Save the printed results for the report. The earlier raw audit's full-stack counts of 765, 570, and 195 are before final cleaning.
-3. Once Veer's filters and a Trends chart are connected, launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
+3. Launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
 
 ### Verification at kickoff
 
 The bootstrap's install, run, and test commands passed in a fresh clone with Python 3.12 on macOS. The feature suite checks the synthetic counts, quartiles, whiskers, threshold boundaries, and rerenders. The GUI tests run offscreen and on macOS Cocoa. On the desktop, the normal app entry point opened both tabs at 1140 × 690. The year picker, cutoff changes, and repeated tab switches passed with the fixture.
 
-The renderer interface was exercised with test renderers on both tabs. Verification with two integrated charts awaits Veer's shared filter wiring and a Trends chart. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
+The shared controls were tested with the heatmap and box plots on the synthetic fixture. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
+
 ### Role × experience heatmap
 
 `developer_pay_shift/charts/role_experience_heatmap.py` provides the initial renderer.
