@@ -16,7 +16,11 @@ python -m developer_pay_shift
 python -m unittest discover -s tests -v
 ```
 
-The app opens on Trends. Switch to Cohort Details to try the box plots on the synthetic fixture. The year range, survey year, and minimum valid responses work in the preview. Country or region, role, and experience are placed above the tabs for Veer's shared filter wiring.
+The app opens on Trends with the role × experience heatmap. Country or region,
+role, experience, year range, and minimum valid responses now update a shared
+cohort across both tabs. Switch to Cohort Details for Akshar's box plots and the
+single-year picker. The default input is synthetic development data; the other
+three chart slots remain pending their owners' renderers.
 
 To launch with the team's export after it arrives:
 
@@ -71,13 +75,15 @@ from developer_pay_shift.filters import FilterState, filter_cohort
 
 state = FilterState(year_range=(2024, 2025), country="United States", role="Full-stack")
 cohort = filter_cohort(rows, state)
-# App wiring will pass this cohort, state.year_range and state.min_sample_size
-# to window.set_cohort(...); the window handles the Cohort Details year slice.
+# The shared controller passes this cohort, state.year_range and
+# state.min_sample_size to window.set_cohort(...).
 ```
 
-This module is independent of the pending layout and chart PRs. Connecting the
-controls and testing cross-tab redraws are the next integration step. A reversed
-year range returns an empty cohort; `None` means no filter for a category.
+`connect_shared_filters()` in `developer_pay_shift/filter_controls.py` populates
+and connects the controls once at app startup. `window.filter_state` records the
+current common selection. The window keeps a valid details year or selects the
+latest supported year in range, and displays a gap message when none is supported.
+A reversed year range returns an empty cohort; `None` means no category filter.
 
 ### Provisional CSV and renderer contract
 
@@ -96,7 +102,7 @@ Keep missing or unmapped answers blank. Retain rows with valid answers for other
 
 Implement `render(ax, cohort, context)` in each chart module. The shell supplies one Matplotlib `Axes`, a pandas DataFrame of the shared cohort, and context with the inclusive `year_range`, optional `details_year`, `min_sample_size`, and `compensation_units`. Trends receives the cohort across the selected range. Cohort Details receives its slice for the selected year. Each renderer draws into the supplied axes, treats the frame as read-only, and can be called repeatedly.
 
-Register the function with `window.set_renderer("your_chart_module", render)`. Clear the supplied axes before each draw. `ChartContext` is defined in `developer_pay_shift/charts/__init__.py`. Veer's controller can populate and enable the three shared category controls, replace `connect_preview()` in the entry point, and call `window.set_cohort(filtered_rows, (start_year, end_year), minimum)` after applying its filters. Pass survey years available in the source when creating the window. Empty cohorts still retain a valid details year. Minimum sample size is applied by each chart after its own validity checks.
+Register the function with `window.set_renderer("your_chart_module", render)`. Clear the supplied axes before each draw. `ChartContext` is defined in `developer_pay_shift/charts/__init__.py`. The shared controller calls `window.set_cohort(filtered_rows, (start_year, end_year), minimum)` after applying its filters. Pass survey years available in the source when creating the window. Empty cohorts still retain a valid details year. Minimum sample size is applied by each chart after its own validity checks.
 
 ## Compensation box plot checks
 
@@ -112,13 +118,13 @@ The chart includes finite, positive pay values for the selected survey year and 
    ```
 
    The check reads the CSV with Python's standard library and independently calculates valid counts and interpolated quartiles for U.S. full-stack developers and U.S. back-end developers with 6–10 years of experience in 2025. It compares these results with the chart's count labels, displayed boxes, and median lines at the default cutoff of 50. Save the printed results for the report. The earlier raw audit's full-stack counts of 765, 570, and 195 are before final cleaning.
-3. Once Veer's filters and a Trends chart are connected, launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
+3. Launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
 
 ### Verification at kickoff
 
 The bootstrap's install, run, and test commands passed in a fresh clone with Python 3.12 on macOS. The feature suite checks the synthetic counts, quartiles, whiskers, threshold boundaries, and rerenders. The GUI tests run offscreen and on macOS Cocoa. On the desktop, the normal app entry point opened both tabs at 1140 × 690. The year picker, cutoff changes, and repeated tab switches passed with the fixture.
 
-The renderer interface was exercised with test renderers on both tabs. Verification with two integrated charts awaits Veer's shared filter wiring and a Trends chart. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
+The shared controls were tested with the heatmap and box plots on the synthetic fixture. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
 
 ### Role × experience heatmap
 
@@ -128,5 +134,13 @@ shows the median and valid-response count for each role × experience cell. Cell
 below `min_sample_size` are masked; missing or unrecognized experience bands are
 excluded. Role categories and the adjusted compensation field come from the
 shared export, without additional mapping or compensation cleaning in the chart.
-The renderer is not yet registered with the app or connected to shared controls.
+The app registers this renderer on Trends and supplies the shared filtered cohort.
 Run its checks with `python -m unittest discover -s tests -v`.
+
+### Shared-control progress evidence
+
+See [Veer's progress handoff](docs/progress/veer-progress.md) for the contribution
+update, screenshots of the same selection on both tabs, and current limitations.
+The integrated tests use the actual heatmap and box-plot renderers with the
+synthetic fixture, including empty selections, sample cutoffs and year recovery.
+Real-data checks remain pending the team's cleaned export and category mappings.
