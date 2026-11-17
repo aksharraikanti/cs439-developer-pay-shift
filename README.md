@@ -98,3 +98,13 @@ The chart includes finite, positive pay values for the selected survey year and 
 The bootstrap's install, run, and test commands passed in a fresh clone with Python 3.12 on macOS. The feature suite checks the synthetic counts, quartiles, whiskers, threshold boundaries, and rerenders. The GUI tests run offscreen and on macOS Cocoa. On the desktop, the normal app entry point opened both tabs at 1140 × 690. The year picker, cutoff changes, and repeated tab switches passed with the fixture.
 
 The renderer interface was exercised with test renderers on both tabs. Verification with two integrated charts awaits Veer's shared filter wiring and a Trends chart. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
+### Role × experience heatmap
+
+`developer_pay_shift/charts/role_experience_heatmap.py` provides the initial renderer.
+It pools valid positive compensation responses over the selected year range and
+shows the median and valid-response count for each role × experience cell. Cells
+below `min_sample_size` are masked; missing or unrecognized experience bands are
+excluded. Role categories and the adjusted compensation field come from the
+shared export, without additional mapping or compensation cleaning in the chart.
+The renderer is not yet registered with the app or connected to shared controls.
+Run its checks with `python -m unittest discover -s tests -v`.
