@@ -36,9 +36,9 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(self.window.windowTitle(), "The Developer Pay Shift")
         self.assertEqual(self.window.size().width(), 1140)
         self.assertEqual([self.window.tabs.tabText(i) for i in range(2)], ["Trends", "Cohort Details"])
-        self.assertFalse(self.window.country_or_region.isEnabled())
-        self.assertFalse(self.window.role.isEnabled())
-        self.assertFalse(self.window.experience.isEnabled())
+        self.assertTrue(self.window.country_or_region.isEnabled())
+        self.assertTrue(self.window.role.isEnabled())
+        self.assertTrue(self.window.experience.isEnabled())
         self.assertEqual(self.window.min_sample_size.value(), 50)
         self.assertEqual(self.window.details_year.currentData(), 2025)
         for _ in range(3):

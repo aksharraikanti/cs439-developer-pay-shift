@@ -59,7 +59,7 @@ def render(ax: Axes, cohort: pd.DataFrame, context) -> None:
         # Inset axes are cleared with the parent on redraw, preventing colorbar buildup.
         colorbar = ax.figure.colorbar(image, cax=ax.inset_axes([1.03, 0, .04, 1]))
         colorbar.set_label(context.compensation_units, fontsize=9)
-        colorbar.ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"${value / 1000:,.0f}k"))
+        colorbar.ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"${value / 1000:,.1f}k"))
 
     for row in range(len(role_order)):
         for column in range(len(EXPERIENCE_BANDS)):
