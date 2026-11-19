@@ -8,7 +8,7 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 from ..data import COMPENSATION_COLUMN, WORK_ARRANGEMENTS
 from . import ChartContext
 
-COLORS = ("#42679f", "#147e78", "#9a6438")
+COLORS = ("#0072B2", "#C45100", "#007D62")
 
 
 def render(ax: Axes, cohort: pd.DataFrame, context: ChartContext) -> None:
