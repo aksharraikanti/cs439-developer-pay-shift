@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 from PyQt6.QtWidgets import QApplication
-
-from .charts import compensation_boxplots, role_experience_heatmap, ai_adoption_bars
+from .charts import compensation_boxplots, role_experience_heatmap, work_arrangement_shares, ai_adoption_bars
 from .data import FIXTURE_PATH, load_survey
 from .filter_controls import connect_shared_filters
 from .window import MainWindow
@@ -21,6 +20,7 @@ def create_window(csv_path: Path) -> MainWindow:
     window.set_renderer("compensation_boxplots", compensation_boxplots.render)
     window.set_renderer("role_experience_heatmap", role_experience_heatmap.render)
     window.set_renderer("ai_adoption_bars", ai_adoption_bars.render)
+    window.set_renderer("work_arrangement_shares", work_arrangement_shares.render)
     connect_shared_filters(window, rows)
     return window
 

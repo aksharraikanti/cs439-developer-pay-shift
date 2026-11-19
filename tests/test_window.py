@@ -53,6 +53,15 @@ class WindowTests(unittest.TestCase):
             self.assertFalse(self.window.details_year.isVisible())
             self.assertTrue(self.window.start_year.isVisible())
 
+    def test_work_arrangement_shares_render_and_follow_the_year_filter(self):
+        panel = self.window.panels["work_arrangement_shares"]
+        self.assertTrue(panel.canvas.isVisible())
+        self.assertEqual(len(panel.axes.get_yticklabels()), 3)
+        self.choose(self.window.start_year, 2025)
+        self.assertEqual([label.get_text() for label in panel.axes.get_yticklabels()], ["2025"])
+        self.assertEqual(len(panel.axes.patches), 3)
+        self.assertIn("n = 164", [label.get_text() for label in panel.axes.texts])
+
     def test_year_retention_fallback_and_no_supported_range(self):
         self.switch_tab(1)
         self.choose(self.window.details_year, 2024)
