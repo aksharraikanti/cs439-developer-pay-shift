@@ -4,13 +4,16 @@ Owner: Wankyu.
 
     python -m developer_pay_shift.cleaning.build_export
 
-Reads data/raw/<year>/results.csv for 2023-2025, keeps professional developers,
+Reads local or official archived survey files for 2023-2025, keeps professional developers,
 maps every field to the README's CSV contract, and prints a per-year summary
 (rows kept, valid answers per column, unmapped answers) for the cleaning log.
 """
 
 import argparse
 from pathlib import Path
+from shutil import copyfileobj
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
 import pandas as pd
 
@@ -22,6 +25,7 @@ from .work_arrangement import map_work_arrangement, unmapped_answers
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = REPO_ROOT / "data/raw"
 EXPORT_PATH = REPO_ROOT / "data/cleaned/survey_2023_2025.csv"
+ARCHIVE_URL = "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive"
 
 PROFESSIONAL = "I am a developer by profession"
 RAW_COLUMNS = (
@@ -35,6 +39,24 @@ def read_raw_year(raw_dir: Path, year: int) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"Missing raw survey file: {path}")
     return pd.read_csv(path, usecols=lambda c: c in RAW_COLUMNS, dtype=str)
+
+
+def download_raw_year(year: int) -> pd.DataFrame:
+    """Read one archived survey using a temporary file removed after parsing."""
+    url = f"{ARCHIVE_URL}/{year}/results.csv"
+    with TemporaryDirectory() as directory:
+        raw_dir = Path(directory)
+        path = raw_dir / str(year) / "results.csv"
+        path.parent.mkdir()
+        try:
+            with urlopen(url, timeout=60) as response, path.open("wb") as output:
+                copyfileobj(response, output)
+                expected_size = response.headers.get("Content-Length")
+                if expected_size is not None and output.tell() != int(expected_size):
+                    raise OSError("Incomplete download")
+            return read_raw_year(raw_dir, year)
+        except (OSError, ValueError) as error:
+            raise OSError(f"Could not read the {year} survey from {url}: {error}") from error
 
 
 def clean_year(year: int, raw: pd.DataFrame) -> pd.DataFrame:
@@ -71,10 +93,12 @@ def summarize(year: int, raw: pd.DataFrame, cleaned: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def build_export(raw_dir: Path = RAW_DIR, years=SUPPORTED_YEARS) -> tuple[pd.DataFrame, str]:
+def build_export(
+    raw_dir: Path = RAW_DIR, years=SUPPORTED_YEARS, *, download: bool = False
+) -> tuple[pd.DataFrame, str]:
     frames, report = [], []
     for year in years:
-        raw = read_raw_year(raw_dir, year)
+        raw = download_raw_year(year) if download else read_raw_year(raw_dir, year)
         cleaned = clean_year(year, raw)
         frames.append(cleaned)
         report.append(summarize(year, raw, cleaned))
@@ -86,11 +110,17 @@ def build_export(raw_dir: Path = RAW_DIR, years=SUPPORTED_YEARS) -> tuple[pd.Dat
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--raw-dir", type=Path, default=RAW_DIR)
+    source.add_argument("--download", action="store_true",
+                        help="Fetch the official surveys without keeping raw CSVs")
     parser.add_argument("--output", type=Path, default=EXPORT_PATH)
     args = parser.parse_args()
 
-    export, report = build_export(args.raw_dir)
+    try:
+        export, report = build_export(args.raw_dir, download=args.download)
+    except OSError as error:
+        parser.exit(1, f"{error}\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     export.to_csv(args.output, index=False, encoding="utf-8")
     print(report)

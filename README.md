@@ -24,12 +24,16 @@ AI-adoption shares for the selected year. The default input is synthetic
 development data. The compensation trends chart leaves a gap for any year and
 work arrangement below the minimum number of valid pay responses.
 
-To build and open the export after downloading the raw survey files:
+To fetch the official 2023–2025 surveys, build the cleaned CSV, and open it:
 
 ```sh
-python -m developer_pay_shift.cleaning.build_export
+python -m developer_pay_shift.cleaning.build_export --download
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
+
+The download requires internet access and uses temporary storage for the raw files.
+Once built, the cleaned CSV can be opened offline. To rebuild with local raw files,
+run the builder without `--download`.
 
 The export includes annual compensation in inflation-adjusted 2025 USD.
 The AI chart uses the provisional AI-use mapping. See the
@@ -65,7 +69,7 @@ Akshar owns the window layout and placement of controls. Veer owns shared filter
 
 ## Data
 
-- Put the [official Stack Overflow downloads](https://github.com/StackExchange/Survey/tree/main/packages/archive) under `data/raw/<year>/`, for example `data/raw/2025/results.csv`.
+- For offline builds, put the [official Stack Overflow downloads](https://github.com/StackExchange/Survey/tree/main/packages/archive) under `data/raw/<year>/`, for example `data/raw/2025/results.csv`.
 - Put the team export at `data/cleaned/survey_2023_2025.csv`. Both directories are local and ignored by Git. Share the cleaned file through the team's agreed channel.
 - `data/fixtures/synthetic_survey.csv` contains invented responses and pay values for development. Its counts and distributions are for testing.
 
