@@ -16,17 +16,22 @@ python -m developer_pay_shift
 python -m unittest discover -s tests -v
 ```
 
-The app opens on Trends with the role × experience heatmap. Country or region,
+The app opens on Trends with work-arrangement shares and the role × experience heatmap. Country or region,
 role, experience, year range, and minimum valid responses now update a shared
 cohort across both tabs. Switch to Cohort Details for Akshar's box plots and the
-single-year picker. The default input is synthetic development data; the other
-three chart slots remain pending their owners' renderers.
+single-year picker. The default input is synthetic development data. Compensation
+trends and AI adoption are pending.
 
-To launch with the team's export after it arrives:
+To build and open the export after downloading the raw survey files:
 
 ```sh
+python -m developer_pay_shift.cleaning.build_export
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
+
+The current export supports work-arrangement shares. Its adjusted-pay field is
+blank until Sourav’s inflation adjustment is integrated. See the
+[data dictionary](docs/data_dictionary.md) for mapping rules and coverage.
 
 The test suite uses Qt's offscreen backend by default. To run the GUI tests on the macOS desktop backend:
 

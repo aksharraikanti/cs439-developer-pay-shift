@@ -6,7 +6,7 @@ import pandas as pd
 
 from developer_pay_shift.cleaning import geography
 from developer_pay_shift.cleaning.build_export import build_export
-from developer_pay_shift.data import COLUMNS, load_survey
+from developer_pay_shift.data import COLUMNS, COMPENSATION_COLUMN, load_survey
 
 PRO = "I am a developer by profession"
 
@@ -54,6 +54,11 @@ class BuildExportTests(unittest.TestCase):
         export, _, loaded = self.build()
         self.assertEqual(list(export.columns), list(COLUMNS))
         self.assertEqual(len(loaded), 5)  # the student is dropped
+
+    def test_nominal_pay_is_not_exported_as_adjusted_pay(self):
+        export, _, loaded = self.build()
+        self.assertTrue(export[COMPENSATION_COLUMN].isna().all())
+        self.assertTrue(loaded[COMPENSATION_COLUMN].isna().all())
 
     def test_fields_are_mapped(self):
         export, _, _ = self.build()

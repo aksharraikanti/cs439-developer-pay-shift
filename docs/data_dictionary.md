@@ -17,7 +17,7 @@ downloads in `data/raw/<year>/results.csv`. One row per response; `year` plus
 | `role` | `DevType` (single choice in 2023–2025) | Veer's crosswalk (`cleaning/role_experience.py`) to Full-stack, Back-end, Front-end, Mobile, Desktop / embedded / games, Data / AI, Cloud / DevOps / SRE. Roles outside the crosswalk (managers, students, "Other", …) stay blank | Veer | Provisional (team review) |
 | `experience_band` | `WorkExp` (all years) | Nonnegative whole years → 0–2, 3–5, 6–10, 11–15, 16+. Blank or invalid stays blank; never filled from `YearsCodePro` | Veer | Provisional (needs agreement) |
 | `work_arrangement` | `RemoteWork` | Remote; Hybrid/Flexible (all hybrid answers + 2025 "Your choice"); In Person (`cleaning/work_arrangement.py`) | Wankyu | Final draft |
-| `annual_compensation_2025_usd` | `ConvertedCompYearly` | Values ≤ 0 dropped; bottom and top 1% removed per year. **Not yet inflation-adjusted (nominal USD)** | Sourav | Provisional |
+| `annual_compensation_2025_usd` | `ConvertedCompYearly` (planned) | Blank until the common inflation-adjustment rule is integrated. | Sourav | Pending |
 | `ai_adoption` | `AISelect` | Any "Yes…" → Using; "No, but I plan to soon" → Planning; "No, and I don't plan to" → No plans | Lama | Provisional |
 
 ## Work-arrangement mapping
@@ -46,11 +46,13 @@ in Hybrid/Flexible may come from the new wording rather than a real shift.
 
 ## Row counts (professional developers)
 
-| Year | Raw responses | Kept | Country | Role | Experience | Work arrangement | Pay | AI |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2023 | 89,184 | 67,237 | 67,237 | 56,044 | 39,821 | 63,633 | 43,498 | 67,237 |
-| 2024 | 65,437 | 50,207 | 45,408 | 39,665 | 27,080 | 47,223 | 21,118 | 46,853 |
-| 2025 | 49,191 | 37,467 | 27,175 | 27,304 | 34,947 | 28,286 | 19,793 | 26,045 |
+The current export leaves adjusted pay blank in every row.
+
+| Year | Raw responses | Kept | Country | Role | Experience | Work arrangement | AI |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2023 | 89,184 | 67,237 | 67,237 | 56,044 | 39,821 | 63,633 | 67,237 |
+| 2024 | 65,437 | 50,207 | 45,408 | 39,665 | 27,080 | 47,223 | 46,853 |
+| 2025 | 49,191 | 37,467 | 27,175 | 27,304 | 34,947 | 28,286 | 26,045 |
 
 Total: 154,911 rows. The build script prints these counts on every run. Role and
 experience counts match Veer's raw-file audit (`field_checks.csv`, Nov 13) exactly.
