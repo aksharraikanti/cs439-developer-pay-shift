@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PyQt6.QtWidgets import QApplication
 
-from .charts import ai_adoption_bars, compensation_boxplots, role_experience_heatmap, work_arrangement_shares
+from .charts import ai_adoption_bars, compensation_boxplots, compensation_trends, role_experience_heatmap, work_arrangement_shares
 from .data import FIXTURE_PATH, load_survey
 from .filter_controls import connect_shared_filters
 from .window import MainWindow
@@ -18,6 +18,7 @@ def create_window(csv_path: Path) -> MainWindow:
     source = "Synthetic development data" if fixture else f"Survey data · {csv_path.name}"
     units = "synthetic 2025 USD" if fixture else "inflation-adjusted 2025 USD"
     window = MainWindow(tuple(rows["year"].unique()), source, units)
+    window.set_renderer("compensation_trends", compensation_trends.render)
     window.set_renderer("compensation_boxplots", compensation_boxplots.render)
     window.set_renderer("role_experience_heatmap", role_experience_heatmap.render)
     window.set_renderer("ai_adoption_bars", ai_adoption_bars.render)

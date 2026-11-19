@@ -16,11 +16,13 @@ python -m developer_pay_shift
 python -m unittest discover -s tests -v
 ```
 
-The app opens on Trends with work-arrangement shares and the role × experience heatmap. Country or region,
+The app opens on Trends with median compensation by work arrangement and survey
+year, work-arrangement shares, and the role × experience heatmap. Country or region,
 role, experience, year range, and minimum valid responses now update a shared
 cohort across both tabs. Switch to Cohort Details for compensation box plots and
 AI-adoption shares for the selected year. The default input is synthetic
-development data. The compensation trends chart is pending.
+development data. The compensation trends chart leaves a gap for any year and
+work arrangement below the minimum number of valid pay responses.
 
 To build and open the export after downloading the raw survey files:
 
