@@ -42,7 +42,7 @@ class BuildExportTests(unittest.TestCase):
                 raw_row(1, "Your choice (very flexible, you can come in when you want or just as needed)",
                         AISelect="Yes, I use AI tools weekly"),
                 raw_row(2, None, Country="Nomadic", AISelect="No, but I plan to soon",
-                        WorkExp=None),
+                        WorkExp=None, ConvertedCompYearly="invalid"),
             ])
             export, report = build_export(raw_dir)
             output = raw_dir / "export.csv"
@@ -55,10 +55,13 @@ class BuildExportTests(unittest.TestCase):
         self.assertEqual(list(export.columns), list(COLUMNS))
         self.assertEqual(len(loaded), 5)  # the student is dropped
 
-    def test_nominal_pay_is_not_exported_as_adjusted_pay(self):
+    def test_export_adjusts_pay_to_2025_usd_and_keeps_invalid_pay_missing(self):
         export, _, loaded = self.build()
-        self.assertTrue(export[COMPENSATION_COLUMN].isna().all())
-        self.assertTrue(loaded[COMPENSATION_COLUMN].isna().all())
+        for frame in (export, loaded):
+            pay = frame[COMPENSATION_COLUMN]
+            self.assertEqual(pay.iloc[:4].round(2).tolist(),
+                             [105_658.32, 105_658.32, 102_631.27, 100_000])
+            self.assertTrue(pd.isna(pay.iloc[4]))
 
     def test_fields_are_mapped(self):
         export, _, _ = self.build()

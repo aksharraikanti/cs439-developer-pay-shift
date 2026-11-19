@@ -16,6 +16,7 @@ import pandas as pd
 
 from ..data import COLUMNS, COMPENSATION_COLUMN, SUPPORTED_YEARS
 from . import geography, provisional_fields, role_experience
+from .compensation import RAW_COMPENSATION_COLUMN, adjust_compensation
 from .work_arrangement import map_work_arrangement, unmapped_answers
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +26,7 @@ EXPORT_PATH = REPO_ROOT / "data/cleaned/survey_2023_2025.csv"
 PROFESSIONAL = "I am a developer by profession"
 RAW_COLUMNS = (
     "ResponseId", "MainBranch", "Country", "DevType", "WorkExp", "RemoteWork",
-    "AISelect",
+    "AISelect", RAW_COMPENSATION_COLUMN,
 )
 
 
@@ -48,8 +49,7 @@ def clean_year(year: int, raw: pd.DataFrame) -> pd.DataFrame:
         "role": role_experience.map_role(raw["DevType"]),
         "experience_band": role_experience.map_experience_band(raw["WorkExp"]),
         "work_arrangement": map_work_arrangement(raw["RemoteWork"]),
-        # Populate this field when the inflation adjustment is available.
-        COMPENSATION_COLUMN: pd.NA,
+        COMPENSATION_COLUMN: adjust_compensation(raw[RAW_COMPENSATION_COLUMN], year),
         "ai_adoption": provisional_fields.provisional_ai_adoption(raw["AISelect"]),
     })
     return cleaned[list(COLUMNS)]
@@ -95,8 +95,7 @@ def main() -> None:
     export.to_csv(args.output, index=False, encoding="utf-8")
     print(report)
     print(f"\nWrote {len(export):,} rows to {args.output}")
-    print("Note: role, experience, and AI-use mappings are provisional. "
-          "Adjusted pay stays blank until the inflation adjustment is available.")
+    print("Note: role, experience, and AI-use mappings are provisional.")
 
 
 if __name__ == "__main__":
