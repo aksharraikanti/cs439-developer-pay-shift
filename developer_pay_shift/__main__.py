@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 from PyQt6.QtWidgets import QApplication
-from .charts import compensation_boxplots, role_experience_heatmap, work_arrangement_shares, ai_adoption_bars
+
+from .charts import ai_adoption_bars, compensation_boxplots, role_experience_heatmap, work_arrangement_shares
 from .data import FIXTURE_PATH, load_survey
 from .filter_controls import connect_shared_filters
 from .window import MainWindow

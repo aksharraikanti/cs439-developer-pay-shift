@@ -18,9 +18,9 @@ python -m unittest discover -s tests -v
 
 The app opens on Trends with work-arrangement shares and the role × experience heatmap. Country or region,
 role, experience, year range, and minimum valid responses now update a shared
-cohort across both tabs. Switch to Cohort Details for Akshar's box plots and the
-single-year picker. The default input is synthetic development data. Compensation
-trends and AI adoption are pending.
+cohort across both tabs. Switch to Cohort Details for compensation box plots and
+AI-adoption shares for the selected year. The default input is synthetic
+development data. The compensation trends chart is pending.
 
 To build and open the export after downloading the raw survey files:
 
@@ -29,7 +29,8 @@ python -m developer_pay_shift.cleaning.build_export
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
 
-The current export supports work-arrangement shares. Its adjusted-pay field is
+The current export supports work-arrangement shares and AI-adoption shares.
+The AI chart uses the provisional AI-use mapping. The adjusted-pay field is
 blank until Sourav’s inflation adjustment is integrated. See the
 [data dictionary](docs/data_dictionary.md) for mapping rules and coverage.
 
