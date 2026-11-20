@@ -10,6 +10,7 @@ maps every field to the README's CSV contract, and prints a per-year summary
 """
 
 import argparse
+import sys
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
@@ -44,6 +45,7 @@ def read_raw_year(raw_dir: Path, year: int) -> pd.DataFrame:
 def download_raw_year(year: int) -> pd.DataFrame:
     """Read one archived survey using a temporary file removed after parsing."""
     url = f"{ARCHIVE_URL}/{year}/results.csv"
+    print(f"Downloading the {year} survey...", file=sys.stderr, flush=True)
     with TemporaryDirectory() as directory:
         raw_dir = Path(directory)
         path = raw_dir / str(year) / "results.csv"
@@ -54,6 +56,7 @@ def download_raw_year(year: int) -> pd.DataFrame:
                 expected_size = response.headers.get("Content-Length")
                 if expected_size is not None and output.tell() != int(expected_size):
                     raise OSError("Incomplete download")
+            print(f"Download complete. Reading the {year} survey...", file=sys.stderr, flush=True)
             return read_raw_year(raw_dir, year)
         except (OSError, ValueError) as error:
             raise OSError(f"Could not read the {year} survey from {url}: {error}") from error
@@ -108,21 +111,22 @@ def build_export(
     return export, "\n".join(report)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--raw-dir", type=Path, default=RAW_DIR)
     source.add_argument("--download", action="store_true",
                         help="Fetch the official surveys without keeping raw CSVs")
     parser.add_argument("--output", type=Path, default=EXPORT_PATH)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         export, report = build_export(args.raw_dir, download=args.download)
+        print(f"Writing the cleaned CSV to {args.output}...", file=sys.stderr, flush=True)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        export.to_csv(args.output, index=False, encoding="utf-8")
     except OSError as error:
         parser.exit(1, f"{error}\n")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    export.to_csv(args.output, index=False, encoding="utf-8")
     print(report)
     print(f"\nWrote {len(export):,} rows to {args.output}")
     print("Note: role, experience, and AI-use mappings are provisional.")

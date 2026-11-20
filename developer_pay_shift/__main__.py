@@ -29,9 +29,18 @@ def create_window(csv_path: Path) -> MainWindow:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=FIXTURE_PATH,
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--csv", type=Path, default=FIXTURE_PATH,
                         help="Cleaned CSV conforming to the team schema (default: synthetic fixture)")
+    mode.add_argument("--download", action="store_true",
+                      help="Download the official surveys and build the cleaned CSV")
     args = parser.parse_args(argv)
+    if args.download:
+        from .cleaning.build_export import main as build_export
+
+        build_export(["--download"])
+        return 0
+
     app = QApplication(sys.argv[:1])
     try:
         window = create_window(args.csv)

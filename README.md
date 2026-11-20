@@ -27,13 +27,13 @@ work arrangement below the minimum number of valid pay responses.
 To fetch the official 2023–2025 surveys, build the cleaned CSV, and open it:
 
 ```sh
-python -m developer_pay_shift.cleaning.build_export --download
+python -m developer_pay_shift --download
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
 
 The download requires internet access and uses temporary storage for the raw files.
 Once built, the cleaned CSV can be opened offline. To rebuild with local raw files,
-run the builder without `--download`.
+run `python -m developer_pay_shift.cleaning.build_export`.
 
 The export includes annual compensation in inflation-adjusted 2025 USD.
 The AI chart uses the provisional AI-use mapping. See the
