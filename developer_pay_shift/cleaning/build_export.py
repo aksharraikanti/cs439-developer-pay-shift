@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.exit(1, f"{error}\n")
     print(report)
     print(f"\nWrote {len(export):,} rows to {args.output}")
-    print("Note: role, experience, and AI-use mappings are provisional.")
+    print("Note: role and experience mappings are provisional.")
 
 
 if __name__ == "__main__":

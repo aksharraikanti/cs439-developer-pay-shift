@@ -33,10 +33,11 @@ python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 
 The download requires internet access and uses temporary storage for the raw files.
 Once built, the cleaned CSV can be opened offline. To rebuild with local raw files,
-run `python -m developer_pay_shift.cleaning.build_export`.
+run `python -m developer_pay_shift.cleaning.build_export`. If Python on macOS
+cannot find its certificate bundle, run the download with
+`SSL_CERT_FILE=/etc/ssl/cert.pem python -m developer_pay_shift --download`.
 
-The export includes annual compensation in inflation-adjusted 2025 USD.
-The AI chart uses the provisional AI-use mapping. See the
+The export includes annual compensation in inflation-adjusted 2025 USD. See the
 [data dictionary](docs/data_dictionary.md) for mapping rules and coverage.
 
 The test suite uses Qt's offscreen backend by default. To run the GUI tests on the macOS desktop backend:

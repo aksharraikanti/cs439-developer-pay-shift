@@ -18,7 +18,7 @@ downloads in `data/raw/<year>/results.csv`. One row per response; `year` plus
 | `experience_band` | `WorkExp` (all years) | Nonnegative whole years → 0–2, 3–5, 6–10, 11–15, 16+. Blank or invalid stays blank; never filled from `YearsCodePro` | Veer | Provisional (needs agreement) |
 | `work_arrangement` | `RemoteWork` | Remote; Hybrid/Flexible (all hybrid answers + 2025 "Your choice"); In Person (`cleaning/work_arrangement.py`) | Wankyu | Final draft |
 | `annual_compensation_2025_usd` | `ConvertedCompYearly` | Finite positive annual USD pay multiplied by 2025 CPI-U divided by survey-year CPI-U. Missing or invalid pay stays blank. | Sourav | Implemented |
-| `ai_adoption` | `AISelect` | Any "Yes…" → Using; "No, but I plan to soon" → Planning; "No, and I don't plan to" → No plans | Lama | Provisional |
+| `ai_adoption` | `AISelect` | Any "Yes…" → Using; "No, but I plan to soon" → Planning; "No, and I don't plan to" → No plans | Lama | Final |
 
 ## Work-arrangement mapping
 
