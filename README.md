@@ -16,22 +16,28 @@ python -m developer_pay_shift
 python -m unittest discover -s tests -v
 ```
 
-The app opens on Trends with work-arrangement shares and the role × experience heatmap. Country or region,
+The app opens on Trends with median compensation by work arrangement and survey
+year, work-arrangement shares, and the role × experience heatmap. Country or region,
 role, experience, year range, and minimum valid responses now update a shared
 cohort across both tabs. Switch to Cohort Details for compensation box plots and
 AI-adoption shares for the selected year. The default input is synthetic
-development data. The compensation trends chart is pending.
+development data. The compensation trends chart leaves a gap for any year and
+work arrangement below the minimum number of valid pay responses.
 
-To build and open the export after downloading the raw survey files:
+To fetch the official 2023–2025 surveys, build the cleaned CSV, and open it:
 
 ```sh
-python -m developer_pay_shift.cleaning.build_export
+python -m developer_pay_shift --download
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
 
-The current export supports work-arrangement shares and AI-adoption shares.
-The AI chart uses the provisional AI-use mapping. The adjusted-pay field is
-blank until Sourav’s inflation adjustment is integrated. See the
+The download requires internet access and uses temporary storage for the raw files.
+Once built, the cleaned CSV can be opened offline. To rebuild with local raw files,
+run `python -m developer_pay_shift.cleaning.build_export`. If Python on macOS
+cannot find its certificate bundle, run the download with
+`SSL_CERT_FILE=/etc/ssl/cert.pem python -m developer_pay_shift --download`.
+
+The export includes annual compensation in inflation-adjusted 2025 USD. See the
 [data dictionary](docs/data_dictionary.md) for mapping rules and coverage.
 
 The test suite uses Qt's offscreen backend by default. To run the GUI tests on the macOS desktop backend:
@@ -64,7 +70,7 @@ Akshar owns the window layout and placement of controls. Veer owns shared filter
 
 ## Data
 
-- Put the [official Stack Overflow downloads](https://github.com/StackExchange/Survey/tree/main/packages/archive) under `data/raw/<year>/`, for example `data/raw/2025/results.csv`.
+- For offline builds, put the [official Stack Overflow downloads](https://github.com/StackExchange/Survey/tree/main/packages/archive) under `data/raw/<year>/`, for example `data/raw/2025/results.csv`.
 - Put the team export at `data/cleaned/survey_2023_2025.csv`. Both directories are local and ignored by Git. Share the cleaned file through the team's agreed channel.
 - `data/fixtures/synthetic_survey.csv` contains invented responses and pay values for development. Its counts and distributions are for testing.
 

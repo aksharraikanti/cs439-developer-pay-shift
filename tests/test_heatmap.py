@@ -6,7 +6,7 @@ import pandas as pd
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
-from developer_pay_shift.charts.role_experience_heatmap import render
+from developer_pay_shift.charts.role_experience_heatmap import EXPERIENCE_BANDS, render
 from developer_pay_shift.data import COMPENSATION_COLUMN
 
 
@@ -55,6 +55,19 @@ class HeatmapTests(unittest.TestCase):
         self.assertEqual([text.get_text() for text in self.ax.get_xticklabels()],
                          ["0–2", "3–5", "6–10", "11–15", "16+"])
         pd.testing.assert_frame_equal(rows, original)
+
+    def test_all_cells_meeting_cutoff_render_with_counts(self):
+        rows = frame([
+            (2025, role, band, pay)
+            for role in ("Back-end", "Full-stack")
+            for band in EXPERIENCE_BANDS
+            for pay in (80_000, 100_000, 120_000)
+        ])
+        self.draw(rows)
+        image = self.ax.images[0].get_array()
+        self.assertEqual(image.shape, (2, len(EXPERIENCE_BANDS)))
+        self.assertEqual(image.count(), image.size)
+        self.assertEqual(self.messages(), ["$100k\nn = 3"] * image.size)
 
     def test_empty_selection_clears_chart_and_can_render_again(self):
         populated = frame([(2025, "Full-stack", "6–10", 100_000)] * 3)

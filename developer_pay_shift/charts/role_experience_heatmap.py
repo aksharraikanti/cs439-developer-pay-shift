@@ -50,7 +50,8 @@ def render(ax: Axes, cohort: pd.DataFrame, context) -> None:
     cells = cells.reindex(index)
     counts = cells["count"].fillna(0).to_numpy().reshape(-1, len(EXPERIENCE_BANDS))
     medians = cells["median"].to_numpy().reshape(counts.shape)
-    shown = np.ma.masked_where((counts < context.min_sample_size) | ~np.isfinite(medians), medians)
+    masked_cells = (counts < context.min_sample_size) | ~np.isfinite(medians)
+    shown = np.ma.masked_where(masked_cells, medians)
     # Copy the colormap so unavailable-cell styling does not change other charts.
     cmap = colormaps["viridis"].copy()
     cmap.set_bad("#e5e7eb")
@@ -66,7 +67,7 @@ def render(ax: Axes, cohort: pd.DataFrame, context) -> None:
             count = int(counts[row, column])
             if count == 0:
                 label = "No usable pay\nn = 0"
-            elif shown.mask[row, column]:
+            elif masked_cells[row, column]:
                 label = f"Below minimum\nn = {count:,}"
             else:
                 label = f"${medians[row, column] / 1000:,.0f}k\nn = {count:,}"
