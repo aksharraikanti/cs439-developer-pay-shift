@@ -1,6 +1,6 @@
 # Akshar’s presentation and report handoff
 
-[Compensation slide with speaker notes](compensation.pptx)
+[Download the PowerPoint with speaker notes](compensation.pptx) or [open the one-page slide as a PDF](compensation.pdf). The speaking notes are also printed below.
 
 ## Live walkthrough (about 75 seconds)
 
@@ -10,11 +10,17 @@ Before presenting, open the rebuilt survey offline from the repo with the projec
 python -m developer_pay_shift --csv data/cleaned/survey_2023_2025.csv
 ```
 
-1. On Trends, leave 2023–2025 and the minimum of 50 selected. Set Country or region to **Country: United States** and Role to **Full-stack**. After the trends presenter finishes, switch to **Cohort Details**. Point out the same controls and 2025 in the year picker.
-2. “The line in each box is the median. The box spans the middle half of reported annual pay. Remote respondents had a median of $148,000, hybrid/flexible $133,150, and in-person $110,000. The boxes overlap. These are differences among survey respondents, and other factors could explain them.”
-3. “The dollar axis is logarithmic so we can show the full spread, including very high and very low responses. The counts under the boxes include only respondents with usable pay.” If asked about the dots, explain that they mark observations beyond the 1.5-IQR whiskers. The chart retains those observations.
-4. Change Role to **Back-end** and Professional experience to **6–10**. “The in-person group has 14 valid responses. The dashboard shows that count and withholds its box. The hybrid group has 51, just enough to display.”
-5. Restore **Full-stack** and **All** experience. Hand off to Lama on the same tab. “For these same people, how does AI use differ? The bars count people who answered the AI question, so their denominators can differ.”
+[Open Cohort Details. Keep United States and Full-stack selected. Choose 2025.]
+
+I built the two-tab layout so we could move from trends to individual survey years and keep the same filters. My question was what a U.S. full-stack developer comparing work arrangements could learn from the spread of reported pay.
+
+Each color identifies a work arrangement. The white line is the median and the box covers the middle half of responses. The medians are $148,000 remote, $133,150 hybrid/flexible, and $110,000 in person. The boxes overlap. A work arrangement alone tells you little about what one person will earn.
+
+A few very high salaries flattened the boxes on a linear axis. I switched to a labeled log scale so you can see both the boxes and the outliers. I checked the counts and quartiles against the cleaned CSV. The groups have 765, 570, and 195 usable pay responses.
+
+[Select 0–2 years of experience.] Now we have only 22, 35, and 32 responses. All three boxes disappear at our cutoff of 50. For a new graduate, that is a reason to broaden the comparison before drawing a conclusion. [Restore All experience.] Lama, what did this same group say about using AI tools?
+
+If asked: whiskers extend to the most extreme observations within 1.5 times the interquartile range of the box. Dots are observations beyond the whiskers. We compute all statistics in dollars before scaling the axis. This is a self-selected survey. The 2025 survey told people with zero years to leave experience blank.
 
 If a live filter change stalls, show the slide. The three medians and counts come from the same export.
 
