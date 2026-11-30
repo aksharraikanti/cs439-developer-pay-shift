@@ -1,6 +1,6 @@
 # Akshar’s presentation and report handoff
 
-[Download the PowerPoint with speaker notes](compensation.pptx) or [open the one-page slide as a PDF](compensation.pdf). The speaking notes are also printed below.
+Akshar Raikanti’s slide is available in [Google Slides](https://docs.google.com/presentation/d/1TLwh_o42PCXzSaC39XMskw4n13YT1DqehbMlM7ijv3Y/edit). Teammates can also [download the editable PowerPoint with speaker notes](compensation.pptx) or [open the slide as a PDF](compensation.pdf) directly from this repository. The speaking notes and final-report contribution are below.
 
 ## Live walkthrough (about 75 seconds)
 
