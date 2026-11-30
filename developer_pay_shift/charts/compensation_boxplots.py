@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 from matplotlib.axes import Axes
-from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib.ticker import FuncFormatter, LogLocator, MaxNLocator, NullFormatter
 
 from ..data import COMPENSATION_COLUMN, WORK_ARRANGEMENTS
 from . import ChartContext
@@ -56,8 +56,17 @@ def render(ax: Axes, cohort: pd.DataFrame, context: ChartContext) -> None:
         )
         for box, color in zip(artists["boxes"], colors):
             box.set(facecolor=color, edgecolor=color)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=6))
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
+        # Box/whisker statistics are calculated in dollars before scaling the axis.
+        ax.set_yscale("log")
+        ax.set_ylabel(f"Annual pay ({context.compensation_units}) · log scale")
+        low, high = ax.get_ylim()
+        if high / low < 3:
+            ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+        else:
+            steps = (1, 2, 5) if high / low < 100 else (1,)
+            ax.yaxis.set_major_locator(LogLocator(base=10, subs=steps, numticks=12))
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}" if value >= 1 else f"{value:g}"))
         ax.grid(axis="y", color="#dbe2eb", linewidth=0.8)
     else:
         message = ("No matching survey responses." if rows.empty

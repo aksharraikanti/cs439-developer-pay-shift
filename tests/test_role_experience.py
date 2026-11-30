@@ -32,7 +32,7 @@ class ExperienceTests(unittest.TestCase):
                           "11–15", "11–15", "16+", "16+"])
 
     def test_blank_and_invalid_stay_missing(self):
-        raw = pd.Series([None, "", "-1", "2.5", "abc"])
+        raw = pd.Series([None, "", "-1", "2.5", "abc", "inf", "-inf"])
         self.assertTrue(map_experience_band(raw).isna().all())
 
 

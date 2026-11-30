@@ -47,7 +47,7 @@ class ChartPanel(QGroupBox):
     def render(self, cohort: pd.DataFrame, context: ChartContext) -> None:
         if self.renderer is not None and self.canvas is not None:
             self.renderer(self.axes, cohort, context)
-            self.canvas.draw_idle()
+            self.canvas.draw()
 
 
 class MainWindow(QMainWindow):

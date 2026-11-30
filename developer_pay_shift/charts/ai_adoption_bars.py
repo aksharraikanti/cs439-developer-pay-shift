@@ -48,8 +48,8 @@ def render(ax: Axes, cohort: pd.DataFrame, context: ChartContext) -> None:
     if not np.any(shares):
         ax.set_xticks([])
         ax.set_title(f"AI adoption · {year}")
-        ax.text(0.5, 0.5, "No work arrangement meets the sample minimum.",
-                transform=ax.transAxes, ha="center", va="center", wrap=True)
+        ax.text(0.5, 0.5, "Too few valid\nAI responses",
+                transform=ax.transAxes, ha="center", va="center")
         return
 
     offsets = np.zeros(len(positions))

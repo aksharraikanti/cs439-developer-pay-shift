@@ -62,10 +62,16 @@ class BoxPlotTests(unittest.TestCase):
         )
         artists = self.draw(rows, minimum=1)
         self.assertEqual(self.labels(), ["Remote\nn = 4", "Hybrid/Flexible\nn = 5", "In Person\nn = 3"])
-        self.assertEqual(self.ax.get_ylabel(), "Annual total compensation (test 2025 USD)")
+        self.assertEqual(self.ax.get_ylabel(), "Annual pay (test 2025 USD) · log scale")
+        self.assertEqual(self.ax.get_yscale(), "log")
         self.assert_box(artists, 0, 17.5, 25, 32.5)
         self.assert_box(artists, 1, 20, 20, 30)
         self.assert_box(artists, 2, 12, 12, 12)
+
+    def test_narrow_pay_range_has_readable_dollar_ticks(self):
+        self.draw(frame([71_000, 72_000, 73_000]), minimum=1)
+        low, high = self.ax.get_ylim()
+        self.assertGreaterEqual(sum(low <= t <= high for t in self.ax.get_yticks()), 2)
 
     def test_whiskers_and_outliers(self):
         artists = self.draw(frame([10, 20, 30, 40, 1000]), minimum=1)

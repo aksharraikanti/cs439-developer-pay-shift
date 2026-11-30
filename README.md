@@ -21,8 +21,7 @@ year, work-arrangement shares, and the role × experience heatmap. Country or re
 role, experience, year range, and minimum valid responses now update a shared
 cohort across both tabs. Switch to Cohort Details for compensation box plots and
 AI-adoption shares for the selected year. The default input is synthetic
-development data. The compensation trends chart leaves a gap for any year and
-work arrangement below the minimum number of valid pay responses.
+development data. The compensation trends chart shows medians and the middle 50% of valid pay. Counts under each year follow the legend order. A vertical interval remains visible for an isolated year. Groups below the minimum leave a gap.
 
 To fetch the official 2023–2025 surveys, build the cleaned CSV, and open it:
 
@@ -97,9 +96,9 @@ current common selection. The window keeps a valid details year or selects the
 latest supported year in range, and displays a gap message when none is supported.
 A reversed year range returns an empty cohort; `None` means no category filter.
 
-### Provisional CSV and renderer contract
+### CSV and renderer contract
 
-Confirm these names and category values with the field owners before integrating the first cleaned export. One row represents one response. `year` plus `response_id` identifies it.
+The cleaned export and app share these columns. The data dictionary records which category mappings still need team agreement. One row represents one response. `year` plus `response_id` identifies it.
 
 | Column | Expected value |
 | --- | --- |
@@ -118,7 +117,7 @@ Register the function with `window.set_renderer("your_chart_module", render)`. C
 
 ## Compensation box plot checks
 
-The chart includes finite, positive pay values for the selected survey year and the three canonical work arrangements. The valid count beside each group uses the same values as its box. The box and median use the 25th, 50th, and 75th percentiles with linear interpolation at zero-based rank `(n - 1) × p`. Whiskers extend to the outermost observations within 1.5 IQR of the box. Individual observations beyond those whiskers appear as points. See the [Matplotlib box plot reference](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.boxplot.html) and [NumPy percentile reference](https://numpy.org/doc/2.2/reference/generated/numpy.percentile.html).
+The chart includes finite, positive pay values for the selected survey year and the three canonical work arrangements. The valid count beside each group uses the same values as its box. The box and median use the 25th, 50th, and 75th percentiles with linear interpolation at zero-based rank `(n - 1) × p`. Whiskers extend to the outermost observations within 1.5 IQR of the box. Individual observations beyond those whiskers appear as points. The logarithmic axis displays the full range of positive pay. All quartiles, whiskers and medians are calculated in dollars before display. See the [Matplotlib box plot reference](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.boxplot.html) and [NumPy percentile reference](https://numpy.org/doc/2.2/reference/generated/numpy.percentile.html).
 
 ### Rerun with the cleaned export
 
@@ -132,11 +131,11 @@ The chart includes finite, positive pay values for the selected survey year and 
    The check reads the CSV with Python's standard library and independently calculates valid counts and interpolated quartiles for U.S. full-stack developers and U.S. back-end developers with 6–10 years of experience in 2025. It compares these results with the chart's count labels, displayed boxes, and median lines at the default cutoff of 50. Save the printed results for the report. The earlier raw audit's full-stack counts of 765, 570, and 195 are before final cleaning.
 3. Launch the app with the cleaned CSV. On Trends, select the United States and full-stack developers, set the range to include 2025, and check the Trends result. Switch to Cohort Details and confirm the controls carry across and the 2025 counts match the audit. Repeat with back-end and 6–10 years and check the resulting availability labels. To verify redraws, change the cohort on Trends again and compare both tabs with the same filter state.
 
-### Verification at kickoff
+### Verification
 
 The bootstrap's install, run, and test commands passed in a fresh clone with Python 3.12 on macOS. The feature suite checks the synthetic counts, quartiles, whiskers, threshold boundaries, and rerenders. The GUI tests run offscreen and on macOS Cocoa. On the desktop, the normal app entry point opened both tabs at 1140 × 690. The year picker, cutoff changes, and repeated tab switches passed with the fixture.
 
-The shared controls were tested with the heatmap and box plots on the synthetic fixture. Production counts and quartiles await Wankyu's cleaned CSV with Sourav's adjusted compensation field.
+The rebuilt team CSV contains 154,911 professional responses. The two U.S. cohort checks matched the rendered counts and quartiles, including the suppressed 14-response group. For the presentation slide, demo sequence, and report contribution, see [Akshar’s handoff](docs/final/akshar/demo.md).
 
 ### Role × experience heatmap
 
@@ -155,4 +154,4 @@ See [Veer's progress handoff](docs/progress/veer-progress.md) for the contributi
 update, screenshots of the same selection on both tabs, and current limitations.
 The integrated tests use the actual heatmap and box-plot renderers with the
 synthetic fixture, including empty selections, sample cutoffs and year recovery.
-Real-data checks remain pending the team's cleaned export and category mappings.
+The same controls were also exercised on the rebuilt team export. Current mapping decisions and caveats are recorded in the data dictionary.

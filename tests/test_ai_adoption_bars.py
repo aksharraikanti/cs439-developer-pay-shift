@@ -43,7 +43,7 @@ class AIAdoptionBarTests(unittest.TestCase):
         self.assertIn("Remote\nn = 50\nBelow minimum (51)", self.labels())
         self.assertIn("In Person\nn = 0\nNo AI responses", self.labels())
         self.assertEqual([item.get_text() for item in self.ax.texts],
-                         ["No work arrangement meets the sample minimum."])
+                         ["Too few valid\nAI responses"])
         render(self.ax, self.rows, self.context)
         self.assertEqual(len(self.ax.containers), 3)
         self.assertGreater(len(self.ax.get_xticks()), 0)

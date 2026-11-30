@@ -54,6 +54,6 @@ def unmapped_roles(dev_type: pd.Series) -> pd.Series:
 def map_experience_band(work_exp: pd.Series) -> pd.Series:
     """Band numeric WorkExp; blank, negative or non-whole values stay missing."""
     years = pd.to_numeric(work_exp, errors="coerce")
-    years = years.where((years >= 0) & (years == np.floor(years)))
+    years = years.where(np.isfinite(years) & (years >= 0) & (years == np.floor(years)))
     bands = pd.cut(years, bins=[-np.inf, 2, 5, 10, 15, np.inf], labels=EXPERIENCE_BANDS)
     return bands.astype("string")
