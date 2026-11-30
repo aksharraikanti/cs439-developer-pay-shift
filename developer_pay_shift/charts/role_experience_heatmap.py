@@ -5,6 +5,8 @@ or inflation conversion happens in this renderer. Shared filtering is supplied
 by the shell. Each cell's N counts only usable compensation responses.
 """
 
+from textwrap import fill
+
 import numpy as np
 import pandas as pd
 from matplotlib import colormaps
@@ -58,9 +60,10 @@ def render(ax: Axes, cohort: pd.DataFrame, context) -> None:
     image = ax.imshow(shown, cmap=cmap, aspect="auto")
     if shown.count():
         # Inset axes are cleared with the parent on redraw, preventing colorbar buildup.
-        colorbar = ax.figure.colorbar(image, cax=ax.inset_axes([1.03, 0, .04, 1]))
+        colorbar = ax.figure.colorbar(image, cax=ax.inset_axes([0, -0.17, 1, .025]), orientation="horizontal")
+        colorbar.ax.tick_params(labelsize=8)
         colorbar.set_label(context.compensation_units, fontsize=9)
-        colorbar.ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"${value / 1000:,.1f}k"))
+        colorbar.ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"${value / 1000:,.1f}k"))
 
     for row in range(len(role_order)):
         for column in range(len(EXPERIENCE_BANDS)):
@@ -74,7 +77,7 @@ def render(ax: Axes, cohort: pd.DataFrame, context) -> None:
             ax.text(column, row, label, ha="center", va="center", fontsize=8,
                     bbox={"facecolor": "white", "edgecolor": "none", "alpha": .85, "pad": 2})
     ax.set_xticks(range(len(EXPERIENCE_BANDS)), EXPERIENCE_BANDS)
-    ax.set_yticks(range(len(role_order)), role_order)
+    ax.set_yticks(range(len(role_order)), [fill(role, width=16) for role in role_order])
     ax.tick_params(axis="both", length=0, labelsize=9)
     if not shown.count():
         ax.set_title(f"Median compensation · {start}–{end}\nNo cell meets the sample minimum.", fontsize=10)
