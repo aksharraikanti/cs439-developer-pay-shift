@@ -1,0 +1,14 @@
+# Veer's contribution for the final report
+
+I chose a role-by-experience heatmap because its matrix layout supports comparison across both developer role and work experience without drawing a separate chart for every group. Each cell displays median annual compensation and its valid salary-response count, with cells below the selected sample minimum unavailable. I also implemented the shared filter state, filtering function and controller so country/region, role, experience and year selections carry across both tabs. Each chart retains its own validity rules and denominator. For the demo’s graduating-student scenario, the U.S. full-stack 0–2-year work-experience band pools 455 usable salaries across 2023–2025, with an adjusted median of $85,183.95 (about $85,200 in 2025 USD). This provides context for a job search, not a prediction of an individual offer. The pooled figure is not a 2025-only estimate or a causal effect.
+
+I checked the heatmap and shared filtering using synthetic edge cases and independent calculations from the rebuilt CSV. Checks covered 115 heatmap cells and confirmed counts, medians, sample cutoffs and the expected cohort reaching both tabs. The main limitation is survey question and category drift. Our seven role groups are provisional mappings of changing job categories. WorkExp exists in all three pilot years, but the 2025 question asks about professional experience and tells zero-year respondents to leave the answer blank. Those blanks remain missing, which can underrepresent beginners and limits cross-year comparisons. YearsCodePro measures something different and does not fill the gaps.
+
+## Evidence for editing and questions
+
+- The rebuilt export contains 154,911 unique year/response-ID pairs. Independently checked 86,098 usable adjusted-pay values against the original survey values with the team's CPI factors, while 68,813 missing/invalid pay values stayed missing. This verifies the implemented adjustment, not independent CPI provenance.
+- The 51-test result refers to the integrated repository suite run November 20. The real-data walkthrough and independent validation were repeated November 29. Do not claim these checks were rerun today.
+- The full-stack example has 480 total cohort rows, of which 413 have usable pay. Back-end has 168 total rows, of which 151 have usable pay. Use the salary count beside the salary median.
+- Source: Stack Overflow Developer Survey, 2023–2025, team rebuilt survey_2023_2025.csv. Export SHA-256: 9e029300bf78f6f20e243b186cc57b960893d8aed488f9733b86cac27eeb222b.
+- Attach the local real-data screenshots if useful. They show U.S. full-stack developers, all experience bands, 2025 and minimum N=50. The slide is a two-role excerpt of the full heatmap.
+- Credit the window layout and box plots to Akshar, adjusted pay/trends to Sourav, pipeline/work-arrangement chart to Wankyu, and AI bars to Lama. Do not describe the rest of the app as Veer's implementation.
