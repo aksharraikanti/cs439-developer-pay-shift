@@ -15,8 +15,9 @@ credentials.json
 secrets.json
 
 /data/raw/
-/data/cleaned/
+/data/cleaned/*
 *.csv
 !data/fixtures/synthetic_survey.csv
+!/data/cleaned/survey_2023_2025.csv
 survey_results*.zip
 stack-overflow-developer-survey-*.zip
