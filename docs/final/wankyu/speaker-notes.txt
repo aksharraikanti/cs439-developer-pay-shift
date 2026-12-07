@@ -1,0 +1,11 @@
+[Trends tab. Select United States and Full-stack.]
+
+We used the 2023 to 2025 Stack Overflow Developer Surveys. I built the pipeline that combines the three years into one cleaned file and keeps only people who code professionally, 154,911 responses in total. Every chart in the app reads from that one file.
+
+My chart shows how people in this group work. Each bar is one survey year and adds up to 100%, and the number next to the year is how many people answered. In 2023, 3,334 of 5,470 worked remotely, about 61%. By 2025 it's 890 of 1,798, about half, while hybrid and flexible work grew from 30% to 38%.
+
+One caution: in 2025 the survey added an answer called "Your choice," where people come into an office whenever they want. We count it as hybrid. If we counted it as remote, the 2025 remote share would be 58%, so the trend holds but its size depends on that choice. 
+
+If asked: shares only count people who answered the question; blanks are left out. Fewer professional developers answered it in 2025 (75%, versus about 94% in 2023-2024). Years below the minimum-responses setting show a note instead of percentages. The chart's numbers match an independent count of the cleaned CSV. This is a self-selected survey.
+
+Data: Stack Overflow Developer Survey, 2023-2025. Source: https://github.com/StackExchange/Survey/tree/main/packages/archive
