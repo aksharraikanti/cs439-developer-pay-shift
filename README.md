@@ -70,7 +70,7 @@ Akshar owns the window layout and placement of controls. Veer owns shared filter
 ## Data
 
 - For offline builds, put the [official Stack Overflow downloads](https://github.com/StackExchange/Survey/tree/main/packages/archive) under `data/raw/<year>/`, for example `data/raw/2025/results.csv`.
-- Put the team export at `data/cleaned/survey_2023_2025.csv`. Both directories are local and ignored by Git. Share the cleaned file through the team's agreed channel.
+- The cleaned export `data/cleaned/survey_2023_2025.csv` (154,911 rows) is included in the repository, so the app runs on the real data after cloning. Raw survey files stay local and are ignored by Git. The export is derived from the Stack Overflow Developer Survey 2023–2025, licensed under ODbL 1.0.
 - `data/fixtures/synthetic_survey.csv` contains invented responses and pay values for development. Its counts and distributions are for testing.
 
 ### Shared cohort filtering
